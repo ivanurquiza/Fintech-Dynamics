@@ -1,78 +1,138 @@
 # Vínculos billetera, fondo money market y clase (2018 a 2026)
 
-Nota de trabajo, 15 de octubre de 2026. Acompaña a `Data/crosswalks/psp_fci_vinculos.csv`. Documenta cómo se armó la tabla, qué dice cada fuente, qué se infiere y qué no cierra con la planilla diaria.
+Nota de trabajo. Primera versión del 15 de octubre de 2026; segunda ronda del 3 de noviembre de 2026. Acompaña a `Data/crosswalks/psp_fci_evidencias.csv`, `Data/crosswalks/psp_fci_vinculos.csv` y `Data/crosswalks/psp_fondo_semana.csv`. Documenta cómo se armaron las tablas, qué dice cada fuente, qué se infiere y qué no cierra con la planilla diaria.
 
-## 1. Método
+## 1. Qué cambió en la segunda ronda
 
-**Universo de fondos.** Los 82 fondos money market en pesos de `fondos_cnv_lfc.csv`. De la ficha CNV de cada uno se bajó el listado completo de "Reglamento de gestión" y "Hechos relevantes" (1.276 presentaciones). Para las 952 presentadas desde 2019 (sin suspensiones ni avisos de derivados) se leyó el formulario de la AIF, que trae el número y la fecha de la resolución o disposición que aprueba cada texto, y se extrajo el texto de 1.019 adjuntos (PDF, docx y doc). 109 son escaneos sin texto. Sobre ese corpus se buscaron las cláusulas de clases que mencionan proveedores de servicios de pago, billeteras, cuentas de pago o nombres de billeteras.
+La primera ronda produjo una tabla de 18 vínculos cargada a mano, con dos fuentes por fila. La segunda ronda separa la evidencia de la inferencia: `psp_fci_evidencias.csv` tiene una fila por documento o por dato de la planilla (51 filas, con cita literal, URL y archivo local), y `psp_fci_vinculos.csv` se deriva de ahí con reglas fijas en `Code/build/FondosCNV/06_vinculos_psp.py`. La tabla de vínculos no se edita a mano: si falta algo se agrega una evidencia en `05_evidencias_psp.py` y se vuelve a correr. `04_dummy_psp.py` convierte los vínculos en la dummy fondo por semana.
 
-**Billeteras.** Términos y condiciones vigentes y versiones archivadas en la Wayback Machine, leídas con la API CDX desde el navegador de la máquina local (desde la nube web.archive.org está bloqueado). Para cada URL se recorrieron las capturas con contenido distinto y se registró qué fondo y qué gerente nombra cada una.
+Además se hicieron tres barridos sistemáticos que la primera ronda no tenía:
 
-**Registro de agentes.** Listado de ACDI integrales de la CNV (193 agentes) y ficha de los que pertenecen a grupos de billeteras: Mercado Pago Inversiones, Ualá Inversiones, Fiwind Capital, Cocos Capital, Brubank, Reba. Sus presentaciones de "Suscripción y rescisión de convenios de colocación" traen, en el formulario, la lista de fondos del convenio y su fecha.
+**A. Convenios de colocación.** Registro completo de agentes de colocación y distribución de la CNV (193 ACD-FCI Integral y 49 ACD-FCI, 206 entidades distintas) y la ficha de cada uno. De las fichas se tomaron todas las presentaciones de "Suscripción y rescisión de convenios de colocación" (971, de 127 agentes, desde 2018), los informes del art. 25 (140) y los "detalle de fondos que coloca" (74). De cada presentación se leyó el formulario de la AIF: tipo (suscripción o rescisión), fecha del convenio, meses de vigencia, observaciones y lista de fondos. 612 presentaciones de 103 agentes incluyen al menos uno de los 82 money market.
 
-**Control con la planilla.** Cada clase identificada se cruzó con `planillas_mm.parquet` por `cod_cafci`: fecha de alta, primera fecha con PN positivo, PN al alta y a la última fecha, y trayectoria diaria cuando hacía falta fechar un cambio.
+**B. Clases de canal PSP en los reglamentos.** De las fichas de los 82 fondos se tomaron las 636 presentaciones de reglamento de gestión y los 638 hechos relevantes. Para las 518 de reglamento presentadas desde 2019 se bajaron los 542 adjuntos (330 MB; 462 con texto, 80 son escaneos o .doc viejos) y se buscaron las cláusulas de clases que mencionan proveedores de servicios de pago, billeteras, cuentas de pago o nombres de billeteras. Salen 65 clases en 27 fondos (`Data/crosswalks/psp_clases_reglamento.csv`), con la fecha de la primera presentación y, cuando el formulario la trae, la resolución y fecha de aprobación. También se extrajo el texto de 521 hechos relevantes; aportan poco (honorarios y cambios de gerente), salvo el de sustitución de gerente de Mercado Fondo.
 
-**Niveles.** "Confirmado" exige dos fuentes independientes, una de tipo 1 a 4. Agregué una regla explícita: cuando el TyC nombra fondo y clase y el reglamento define esa clase como exclusiva del canal PSP, cuento dos fuentes concordantes sobre la misma clase aunque el reglamento no nombre a la billetera. Es el caso de Lemon con Fima Premium P. Cuando el TyC nombra el fondo pero no la clase, la clase se marca como inferida en `notas` y el vínculo queda "probable" aunque la planilla sea muy elocuente. Las fechas tomadas de la planilla se marcan `alta_planilla`; las de Wayback, `observada`.
+**D. Planilla.** Para las 286 clases de los 82 fondos: primer día con PN positivo, último día con PN relevante y saltos diarios de más de $5 mil millones que superan la mitad del PN (`Data/raw/FondosCNV/vinculos_psp/planilla_eventos_clase.csv`: 247 altas, 44 bajas, 2.319 saltos).
 
-Los 39 documentos citados quedaron en `Data/raw/FondosCNV/documentos/<lfc>/` con la fecha de presentación en el nombre.
+**C. TyC y Wayback.** Quedó pendiente: la Wayback Machine respondió 503 ("Temporarily Offline") durante toda la sesión del 3 de noviembre, tanto la API CDX como las capturas. Las evidencias de TyC y Wayback que están en la tabla son las de la primera ronda. El scanner quedó escrito en `cnv_browser_scraper.js` (función `capturasCDX`) para correrlo cuando vuelva.
 
-## 2. Resultado
+Los índices crudos de A y B (presentaciones, formularios, adjuntos con guid, texto extraído) quedaron en `Data/raw/FondosCNV/vinculos_psp/`, fuera de git, y los adjuntos en `Data/raw/FondosCNV/documentos/<lfc>/`. Cualquier fila se puede verificar abriendo `https://aif2.cnv.gov.ar/Presentations/publicview/{guid}`.
 
-18 vínculos: 5 confirmados, 12 probables y 1 indicio. 
+## 2. Reglas de datación y de nivel
 
-| Billetera | Fondo y clase | Gerente | Integrado | Desde | Hasta | Nivel |
-|---|---|---|:-:|---|---|---|
-| Mercado Pago | Mercado Fondo A | Industrial AM (BIND) | 0 | 26-nov-2018 (res.) | 31-may-2025 | confirmado |
-| Mercado Pago | Mercado Fondo A | Mercado Pago AM | 1 | 1-jun-2025 | | confirmado |
-| Mercado Pago | Mercado Fondo Ahorro A | Mercado Pago AM | 1 | 13-mar-2025 | | confirmado |
-| Ualá | Ualintec Ahorro Pesos A | Ualintec / Ualá Fondos | 1 | 17-feb-2022 | | confirmado |
-| Ualá | SBS Ahorro Pesos | SBS | 0 | obs. oct-2019 | obs. dic-2021 | indicio |
-| Personal Pay | Delta Pesos X | Delta | 0 | 22-dic-2022 (planilla) | | probable |
-| Fiwind | Delta Pesos (clase s/d) | Delta | 0 | obs. jul-2025 | | probable |
-| Prex | Allaria Ahorro A | Allaria | 0 | obs. sep-2023 | 11-jul-2025 | probable |
-| Prex | Allaria Ahorro E | Allaria | 0 | 14-jul-2025 | | probable |
-| Lemon | Fima Premium P | Galicia AM | 0 | 15-jul-2024 | 22-jun-2026 | confirmado |
-| Lemon | Vinci Compass Liquidez F | Investis / Vinci Compass | 0 | 23-jun-2026 | | probable |
-| AstroPay | Consultatio Zero (ex ST Zero) D | Southern Trust / One618 | 0 | obs. may-2025 | | probable |
-| Claro Pay | SBS Ahorro Pesos (clase s/d) | SBS | 0 | obs. dic-2024 | | probable |
-| Global66 | Vinci Compass Liquidez (clase s/d) | Investis | 0 | 13-abr-2026 (TyC) | | probable |
-| Naranja X | Fima Premium N | Galicia AM | 1 | 5-ago-2026 | | probable |
-| Cocos | Cocos Ahorro A | Cocos AM | 1 | 15-ene-2024 | | probable |
-| Cresium | MAF Money Market | Mariva | 0 | obs. oct-2026 | | probable |
-| ARQ | MEGAQM Pesos | Mega QM | 0 | obs. oct-2026 | | probable |
+Las aplica `06_vinculos_psp.py`; se transcriben para que la tabla se pueda auditar sin leer el código.
 
-Integrados: Mercado Pago desde junio de 2025, Ualá, Naranja X y Cocos. No integrados: Mercado Pago hasta mayo de 2025, Personal Pay, Fiwind, Prex, Lemon (en los dos fondos), AstroPay, Claro Pay, Global66, Cresium, ARQ y Ualá en su etapa SBS. El grupo de cada gerente surge de la denominación y de documentos de la propia gerente (el HR de sustitución firmado por MPAM, la adenda que renombra Ualintec como Ualá Fondos); no revisé estados contables ni actas de accionistas, así que la clasificación por grupo sigue pendiente de la fuente 6.
+*Spells.* Dentro de cada par billetera y fondo hay un spell por clase que nombre alguna evidencia que no sea un reglamento (TyC, planilla, convenio o prensa). Las evidencias sin clase se asignan a todos los spells del par; si ninguna evidencia nombra una clase, el spell queda con clase en blanco. Una clase que sólo aparece en un reglamento no crea spell: la aprobación de un canal no es un vínculo.
 
-## 3. Hallazgos que cambian el diseño
+*Inicio.* La evidencia más temprana con `que_dice` igual a inicio o cambio de clase y de tipo convenio, alta en planilla, salto en planilla o hecho relevante; `tipo_fecha_inicio` guarda cuál fue. Si no hay ninguna, la primera captura de TyC o Wayback, marcada `observada` (cota superior del inicio). Si sólo hay prensa, la fecha de la nota. Cuando un hecho relevante fija una fecha de efecto distinta de la de presentación (el inicio de actividad de Mercado Fondo Ahorro, la sustitución de gerente de Mercado Fondo) se usa la fecha de efecto.
 
-**Mercado Fondo no estaba integrado hasta junio de 2025.** La gerente fue Industrial Asset Management, del grupo Banco Industrial, desde la creación de las clases (DI-2018-9, 26-nov-2018) hasta el 31 de mayo de 2025. La sustitución por Mercado Pago Asset Management se aprobó por RESFC-2025-23061 (25-feb-2025) y se hizo efectiva el 1 de junio de 2025, según el hecho relevante del 30 de mayo; la planilla y las capturas de `mercadopago.com.ar/cuenta` coinciden con esa fecha. La nota `integracion_psp_money_market.md` toma a Mercado Fondo como integrado desde 2018, y eso no se sostiene por propiedad. Lo que sí hay desde 2018 es una relación contractual fuerte: el reglamento reserva la clase C a la gerente y a MercadoLibre S.R.L. y sus vinculadas. Para H1 hay dos lecturas posibles y conviene decidir cuál usar antes de estimar: o la integración se define por propiedad de la gerente (y entonces MP es no integrado hasta 2025, con un fondo prácticamente dedicado), o por control económico del canal. La internalización de junio de 2025 es además un cambio dentro del mismo PSP, que es justamente el tipo de variación que la nota de idea pedía.
+*Fin.* La evidencia más temprana con `que_dice` igual a fin: rescisión de convenio, PN de la clase que cae a cero o captura que nombra otro fondo. Un salto de planilla marcado como cambio de clase cierra el spell de la clase anterior el día hábil previo. Una sustitución de gerente parte el spell en dos, uno por gerente. Si no hay nada, queda vacío.
 
-**Las clases PSP son genéricas.** Salvo Fima Premium N (Naranja X) y Mercado Fondo Ahorro A (Mercado Pago), ningún reglamento nombra a la billetera. Lo habitual es una clase "para suscripciones por canales digitales de PSP vía ACDI". Encontré 37 clases de ese tipo en 24 de los 82 fondos, aprobadas entre febrero de 2020 (SBS Ahorro Pesos X) y octubre de 2026 (Único Liquidez Pesos G, H e I). La asignación billetera a clase sale entonces del TyC, de la prensa o de la planilla, no de la CNV.
+*Nivel.* Confirmado si hay al menos dos familias de fuentes independientes (CNV, planilla, billetera) y una de ellas es CNV o planilla; probable si hay una sola familia que no sea prensa; indicio si sólo hay prensa. Un reglamento cuenta como fuente CNV sólo si la clase que define aparece también en una fuente de la billetera o de la planilla (el caso de Fima Premium P con Lemon). Si la billetera no nombra la clase, el reglamento no suma, porque define un canal y no un vínculo.
 
-**Casi todas las entradas no integradas son posteriores a 2023.** Personal Pay arranca entre diciembre de 2022 y marzo de 2023, Prex en 2023, Lemon en julio de 2024, Claro Pay y AstroPay aparecen en Wayback recién en 2024 y 2025. No encontré ningún vínculo no integrado documentado durante 2022, el período de la A 7429 y la A 7611. Puede ser falta de capturas, pero también puede ser que la entrada responda a la A 7825 o a otra cosa. Esto es lo primero a mirar en la figura de cronología.
+*Integración.* `integrado` sale de la propiedad de la gerente (tabla `GRUPOS` en el script), no de las evidencias. Mercado Fondo es no integrado hasta el 31 de mayo de 2025 (gerente Industrial Asset Management) e integrado desde el 1 de junio (Mercado Pago Asset Management). Los demás integrados son Ualá, Naranja X y Cocos.
 
-**La planilla fecha cambios con precisión diaria.** El 23 de junio de 2026 la clase P de Fima Premium pasa de $26,3 mil millones a cero y la clase F de Vinci Compass Liquidez aparece con $29 mil millones: es el cambio de proveedor de Lemon. El 14 de julio de 2025 la clase A de Allaria Ahorro pierde unos $59 mil millones y nace la clase E con $57 mil millones: es el paso de Prex a su clase PSP. Estos saltos son útiles como eventos, pero confirman la clase sólo por inferencia.
+*Dummy.* `psp_fondo_semana.csv` marca `psp_any = 1` en la semana (cierre viernes) si algún vínculo del fondo está vigente: inicio hasta el viernes y fin vacío o posterior al lunes. `psp_any_estricta` sólo cuenta inicios de tipo convenio, planilla o hecho relevante, y deja afuera los observados en TyC y los de prensa. `psp_int` y `psp_noint` separan por `integrado`; `n_vinculos` cuenta los vigentes.
 
-## 4. Inconsistencias (no resueltas)
+## 3. Resultado
 
-1. **SBS Ahorro Pesos.** El reglamento de 2020 (RESFC-2020-20640) crea una clase X para PSP. La planilla no tiene clase X en ese fondo; tiene A, B, C y D, con C y D desde noviembre de 2021. No sé en qué clase está Claro Pay.
-2. **Allaria Ahorro E.** Aprobada el 3-ene-2024, sin alta en la planilla hasta el 14-jul-2025. Entre julio de 2023 y julio de 2025 Prex habría estado en la clase A.
-3. **Delta Pesos X.** Aprobada por DI-2022-32 (30-jun-2022), alta en planilla el 22-dic-2022 con PN casi nulo. El crecimiento empieza en febrero y marzo de 2023.
-4. **Clases PSP sin alta en la planilla.** Gainvest Pesos X (nov-2023), Pellegrini Renta Pesos C (ene-2021), BAVSA Ahorro F (abr-2025), Max Money Market I y J (ago-2025), Wise Capital H e I (jun-2025), Adcap Ahorro Dinámico K y L (2022). O no se lanzaron, o reportan con otra letra.
-5. **Consultatio Zero D.** El PN oscila entre $1.500 y $95.000 millones dentro de un mismo mes en 2026. No parece el float de una sola billetera minorista.
-6. **Mercado Fondo Ahorro.** Sale de la planilla money market el 19-ene-2026, cuando la adenda DI-2026-2 lo renombra MP Ahorro.
+22 vínculos de 15 billeteras: 13 confirmados, 8 probables y 1 indicio. Inicios: 7 por alta en planilla, 7 por convenio, 1 por salto en planilla, 1 por hecho relevante, 5 observados en TyC y 1 de prensa.
+
+| Billetera | Fondo y clase | Integrado | Desde (tipo) | Hasta | Nivel |
+|---|---|:-:|---|---|---|
+| Mercado Pago | Mercado Fondo A (gerente IAM) | 0 | 19-feb-2020 (planilla, censurado) | 30-may-2025 | confirmado |
+| Mercado Pago | Mercado Fondo A (gerente MPAM) | 1 | 1-jun-2025 (hecho relevante) | | confirmado |
+| Mercado Pago | Mercado Fondo Ahorro A | 1 | 11-mar-2025 (convenio) | 5-ago-2025 | confirmado |
+| Ualá | Ualintec Ahorro Pesos A | 1 | 17-feb-2022 (convenio) | | confirmado |
+| Ualá | SBS Ahorro Pesos | 0 | 2-oct-2019 (prensa) | | indicio |
+| Personal Pay | Delta Pesos X | 0 | 15-dic-2022 (convenio de Delta AM) | | confirmado |
+| Fiwind | Delta Pesos | 0 | 13-ago-2025 (convenio) | | confirmado |
+| Fiwind | Toronto Trust Ahorro | 0 | 6-ago-2025 (convenio) | | probable |
+| Fiwind | Max Ahorro Pesos | 0 | 15-jul-2026 (convenio) | | probable |
+| Prex | Allaria Ahorro A | 0 | 26-sep-2023 (observada) | 11-jul-2025 | probable |
+| Prex | Allaria Ahorro E | 0 | 14-jul-2025 (salto planilla) | | confirmado |
+| Lemon | Fima Premium P | 0 | 15-jul-2024 (planilla) | 22-jun-2026 | confirmado |
+| Lemon | Vinci Compass Liquidez F | 0 | 23-jun-2026 (planilla) | | confirmado |
+| AstroPay | Consultatio Zero | 0 | 20-may-2025 (observada) | | probable |
+| (no identificada) | Consultatio Zero D | 0 | 20-ene-2023 (planilla) | | probable |
+| Claro Pay | SBS Ahorro Pesos | 0 | 10-dic-2024 (observada) | | probable |
+| Global66 | Vinci Compass Liquidez D | 0 | 27-mar-2026 (planilla) | | confirmado |
+| Naranja X | Fima Premium N | 1 | 5-ago-2026 (planilla) | | confirmado |
+| Cocos | Cocos Ahorro A | 1 | 15-ene-2024 (planilla) | | confirmado |
+| Reba | MAF Money Market | 0 | 28-oct-2022 (convenio) | | probable |
+| Cresium | MAF Money Market | 0 | 15-oct-2026 (observada) | | probable |
+| ARQ (DolarApp) | MEGAQM Pesos | 0 | 1-oct-2026 (observada) | | probable |
+
+Mercado Fondo arranca el 19-feb-2020 porque ese es el primer día del fondo en la sección money market de la planilla; la relación con Mercado Pago existe desde la creación de las clases en noviembre de 2018, pero la planilla empieza en enero de 2020 y la primera captura del TyC que nombra el fondo es de noviembre de 2020. Es un inicio censurado por la izquierda, no una fecha de entrada.
+
+**Cobertura por semestre** (fondos con al menos una semana con `psp_any = 1`, sobre los fondos presentes en el panel):
+
+| Semestre | Fondos | psp_any | no integrados | integrados | estricta |
+|---|---:|---:|---:|---:|---:|
+| 2020S1 | 34 | 2 | 2 | 0 | 1 |
+| 2020S2 | 39 | 2 | 2 | 0 | 1 |
+| 2021S1 | 41 | 2 | 2 | 0 | 1 |
+| 2021S2 | 46 | 2 | 2 | 0 | 1 |
+| 2022S1 | 47 | 3 | 2 | 1 | 2 |
+| 2022S2 | 50 | 5 | 4 | 1 | 4 |
+| 2023S1 | 54 | 6 | 5 | 1 | 5 |
+| 2023S2 | 54 | 7 | 6 | 1 | 5 |
+| 2024S1 | 59 | 8 | 6 | 2 | 6 |
+| 2024S2 | 63 | 9 | 7 | 2 | 7 |
+| 2025S1 | 66 | 10 | 7 | 4 | 8 |
+| 2025S2 | 68 | 11 | 7 | 4 | 10 |
+| 2026S1 | 62 | 11 | 8 | 3 | 10 |
+| 2026S2 | 65 | 11 | 7 | 4 | 10 |
+
+Durante 2022 hay cinco fondos tratados (Mercado Fondo, SBS Ahorro Pesos por Ualá vía prensa, Ualintec, Delta Pesos desde diciembre y MAF Money Market por Reba desde octubre), cuatro con inicio estricto. Antes de agosto de 2023 son seis, al sumarse la clase D de Consultatio Zero en enero de 2023. El salto grande sigue siendo posterior a 2023.
+
+## 4. Hallazgos de la segunda ronda
+
+**Los convenios registran ACDI y gerente, no billetera.** De los 971 convenios, sólo los de agentes que son la propia billetera identifican el vínculo: Mercado Pago Inversiones (desde marzo de 2025), Ualá Inversiones (febrero de 2022), Fiwind Capital (agosto de 2025), Reba (octubre de 2022) y Cocos Capital. Personal Pay, Prex, Lemon, Claro Pay, AstroPay y Global66 colocan a través de terceros y no aparecen en ningún formulario. La asignación billetera a fondo sigue dependiendo de los TyC, como anticipaba la primera ronda.
+
+**Fechas estrictas nuevas.** Fiwind con Delta Pesos y Cohen Pesos el 13-ago-2025 (antes teníamos "observada jul-2025"); Delta Asset Management registrándose como colocador de su propio fondo "en todos sus roles" el 15-dic-2022, una semana antes del alta de la clase X, que es consistente con la entrada de Personal Pay; Reba con MAF Money Market y Transatlántica Liquidez el 28-oct-2022. Brubank tiene un convenio del 18-nov-2021 pero sobre un fondo que no es money market.
+
+**Mercado Pago sólo registra convenios desde marzo de 2025.** Antes de eso Mercado Fondo se colocaba por Banco Industrial, que figura como ACDI con un "detalle de fondos que coloca" de mayo de 2018. El convenio de MPI del 11-mar-2025 (presentado en marzo para Mercado Fondo Ahorro y en junio agregando Mercado Fondo) coincide con la internalización de la gerente.
+
+**Clases PSP aprobadas pero vacías.** De las 65 clases de canal PSP, sólo 13 tienen PN en la planilla y apenas seis tienen montos relevantes: Delta Pesos X (desde dic-2022), Consultatio Zero D (ene-2023), Fima Premium P (jul-2024 a jun-2026), Allaria Ahorro E (jul-2025), Vinci Compass Liquidez F (jun-2026) y Fima Premium N (ago-2026). El resto (Adcap, BAVSA, Gainvest, Max, Novus, Pellegrini, Único, Wise, IAM, MEGAQM E, Vinci Compass D y E) está aprobado sin uso o con montos de prueba. La aprobación de un canal PSP no es un buen tratamiento; la clase activa sí.
+
+**La clase D de Consultatio Zero tiene plata desde enero de 2023 y no sabemos de quién.** Llega a $201 mil millones. AstroPay recién aparece en Wayback en mayo de 2025. ACA Valores tiene un convenio con Southern Trust para Consultatio Zero desde el 3-oct-2022, una semana después de que se aprobaran las clases D y E. Es el candidato más fuerte a vínculo no integrado durante el período de la A 7429 y la A 7611, y está sin identificar.
+
+**Agentes nuevos con muchos convenios de money market.** Alynk (SBS Ahorro Pesos abr-2021, MEGAQM ago-2024, y una docena más en 2024 a 2026), Don Capital, Truegrit Capital, Les Cinq Capital, Greenfield Capital Markets, Cruzando Fronteras (Consultatio Zero y MEGAQM Pesos, may-2025), Incapital (Vinci Compass Liquidez, nov-2025), Quilmes Bursátil, Wise Capital Securities, LS Capital. Por el patrón (muchos convenios recientes, sin cartera propia) parecen colocadores de fintech, pero no identifiqué qué billetera hay detrás de cada uno. Son el primer lugar donde buscar los vínculos que faltan en 2021 y 2022.
+
+## 5. Inconsistencias (no resueltas)
+
+1. **SBS Ahorro Pesos.** El reglamento de 2020 (res. 20640, 19-feb-2020) crea una clase X para PSP. La planilla no tiene clase X: tiene A, B, C y D, con C y D desde el 9-nov-2021. No sé en qué clase están Claro Pay ni, antes, Ualá.
+2. **Allaria Ahorro E.** Aprobada el 3-ene-2024, sin PN hasta el 14-jul-2025. Entre septiembre de 2023 y julio de 2025 Prex habría estado en la clase A, que no es exclusiva de PSP.
+3. **Delta Pesos X.** Aprobada el 30-jun-2022 (DI-2022-32), alta en planilla el 22-dic-2022 con PN casi nulo; despega en febrero y marzo de 2023.
+4. **Consultatio Zero D.** PN desde el 20-ene-2023, sin billetera identificada hasta 2025, y oscilaciones de $1.500 a $95.000 millones dentro de un mismo mes en 2026.
+5. **Mercado Fondo Ahorro.** La clase A deja de tener PN el 5-ago-2025 y el fondo sale de la planilla money market el 19-ene-2026 (renombrado MP Ahorro, DI-2026-2). El vínculo con Mercado Pago sigue, pero fuera del universo.
+6. **Lemon.** El mapa anterior tenía como entidad a Bay Treasure Caramel (CUIT 30-71753495-2). Los TyC del producto money market los emite Digifin S.A. (30-71573560-8).
 7. **AstroPay.** El TyC vigente nombra ST Zero y Southern Trust; en la planilla el fondo ya es Consultatio Zero de One618.
-8. **Lemon.** El mapa anterior tenía como entidad a Bay Treasure Caramel (CUIT 30-71753495-2). Los TyC del producto money market los emite Digifin S.A. (30-71573560-8).
+8. **Mercado Fondo 2018 a 2020.** El inicio en la tabla (19-feb-2020) es el comienzo de la planilla, no de la relación.
 
-## 5. Lo que quedó sin resolver
+## 6. Dudas para auditoría
 
-- Personal Pay: no hay capturas de su TyC de saldos remunerados en Wayback. El vínculo con Delta descansa en el TyC vigente y en una FAQ archivada de enero de 2026; la fecha de inicio sale de la planilla.
-- Fecha de entrada de Claro Pay, AstroPay, Fiwind y Global66: sólo hay fechas observadas.
-- Naranja X: falta una segunda fuente; su TyC no nombra el fondo.
-- Ualá con SBS (2019 a 2021): sólo prensa.
-- App YPF (Santander, según prensa, sin fondo nombrado), Cencopay (SBS, según un comparador) y Novus Liquidez X e Y (clases PSP colocadas por PP Inversiones S.A.): sin billetera identificable con documentos.
-- Accionistas de las gerentes (fuente 6): no revisados.
+- ¿Quién usa la clase D de Consultatio Zero desde enero de 2023? Revisar los convenios de ACA Valores (3-oct-2022) y de Cruzando Fronteras (may-2025) y buscar TyC de billeteras que nombren ST Zero en 2023 y 2024.
+- Personal Pay: la fecha de inicio (15-dic-2022) sale de un convenio de Delta AM que no nombra a Personal Pay. Si se prefiere una regla más estricta, el inicio pasa al alta de la clase X (22-dic-2022) y el nivel sigue confirmado.
+- Reba (28-oct-2022, MAF Money Market y Transatlántica): el convenio existe, pero no hay TyC que diga que el saldo de la app se invierte en el fondo. Puede ser sólo oferta de inversión. Igual con Fiwind y Toronto Trust Ahorro, y con Cocos y los fondos de terceros.
+- Prex en la clase A de Allaria Ahorro entre 2023 y 2025: la clase no es exclusiva de PSP y el inicio es observado; el flujo de la clase A en ese período mezcla a Prex con otros minoristas.
+- Qué billetera hay detrás de Alynk, Don Capital, Truegrit, Les Cinq, Greenfield, Cruzando Fronteras, Incapital, Quilmes Bursátil, Wise Capital Securities y LS Capital.
+- Ualá con SBS (2019 a 2021): sólo prensa; ningún ACDI de Ualá existía y no hay convenio que lo documente.
+- Naranja X: falta una segunda fuente de la billetera; su TyC no nombra FCI.
+- 80 adjuntos de reglamentos son escaneos sin texto; pueden esconder clases PSP anteriores a 2022 (Pellegrini Renta Pesos C de 2021, por ejemplo, sólo aparece en documentos de 2024 en adelante).
+- La planilla empieza en enero de 2020: todo inicio anterior está censurado.
 
-## 6. Cómo reemplazar `psp_fci_map.csv`
+## 7. Archivos
 
-Propongo dejar `psp_fci_map.csv` como está hasta revisar esta tabla y después reemplazarlo por una vista derivada de `psp_fci_vinculos.csv`, con una fila por billetera, fondo, clase y período, y las mismas columnas de depositaria y entidad BCRA que tiene hoy el mapa. Las billeteras que remuneran contra balance propio (Naranja X antes de 2026, Brubank, Cuenta DNI, Ualá Bank) y MODO pueden seguir en una tabla aparte de "tecnología de remuneración", porque no son vínculos con un fondo. Los códigos que hoy están "a confirmar" en el mapa (Fiwind clase A, Global66 clase A, AstroPay y Claro Pay) quedan reemplazados por las filas de esta tabla, con la clase en blanco cuando no hay documento que la nombre.
+| Archivo | Qué es |
+|---|---|
+| `Data/crosswalks/psp_fci_evidencias.csv` | 51 evidencias con cita, URL y archivo local; se genera con `05_evidencias_psp.py` |
+| `Data/crosswalks/psp_fci_vinculos.csv` | 22 spells billetera, fondo, clase; se deriva con `06_vinculos_psp.py` |
+| `Data/crosswalks/psp_fondo_semana.csv` | dummy fondo por semana; `04_dummy_psp.py` |
+| `Data/crosswalks/psp_clases_reglamento.csv` | 65 clases de canal PSP en 27 fondos, con resolución y fecha |
+| `Code/build/FondosCNV/cnv_browser_scraper.js` | funciones de navegador con las que se armaron los índices |
+| `Data/raw/FondosCNV/vinculos_psp/` (fuera de git) | registro de agentes, presentaciones, formularios AIF, texto de reglamentos y hechos relevantes, eventos de la planilla |
+| `Data/raw/FondosCNV/documentos/<lfc>/` (fuera de git) | 542 adjuntos de reglamentos desde 2019 |
+
+`psp_fci_map.csv` queda como estaba hasta revisar esta tabla; la propuesta de reemplazo es la misma de la primera ronda: una vista derivada de `psp_fci_vinculos.csv` con las columnas de depositaria y entidad BCRA, y una tabla aparte de "tecnología de remuneración" para las billeteras que pagan contra balance propio.
