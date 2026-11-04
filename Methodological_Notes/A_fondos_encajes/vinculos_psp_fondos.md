@@ -1,6 +1,6 @@
 # Vínculos billetera, fondo money market y clase (2018 a 2026)
 
-Nota de trabajo. Primera versión del 15 de octubre de 2026; segunda ronda del 3 de noviembre de 2026. Acompaña a `Data/crosswalks/psp_fci_evidencias.csv`, `Data/crosswalks/psp_fci_vinculos.csv` y `Data/crosswalks/psp_fondo_semana.csv`. Documenta cómo se armaron las tablas, qué dice cada fuente, qué se infiere y qué no cierra con la planilla diaria.
+Nota de trabajo. Primera versión del 15 de octubre de 2026; segunda ronda del 3 y 4 de noviembre de 2026. Acompaña a `Data/crosswalks/psp_fci_evidencias.csv`, `Data/crosswalks/psp_fci_vinculos.csv` y `Data/crosswalks/psp_fondo_semana.csv`. Documenta cómo se armaron las tablas, qué dice cada fuente, qué se infiere y qué no cierra con la planilla diaria.
 
 ## 1. Qué cambió en la segunda ronda
 
@@ -12,7 +12,7 @@ Además se hicieron tres barridos sistemáticos que la primera ronda no tenía:
 
 **B. Clases de canal PSP en los reglamentos.** De las fichas de los 82 fondos se tomaron las 636 presentaciones de reglamento de gestión y los 638 hechos relevantes. Para las 518 de reglamento presentadas desde 2019 se bajaron los 542 adjuntos (330 MB; 462 con texto, 80 son escaneos o .doc viejos) y se buscaron las cláusulas de clases que mencionan proveedores de servicios de pago, billeteras, cuentas de pago o nombres de billeteras. Salen 65 clases en 27 fondos (`Data/crosswalks/psp_clases_reglamento.csv`), con la fecha de la primera presentación y, cuando el formulario la trae, la resolución y fecha de aprobación. También se extrajo el texto de 521 hechos relevantes; aportan poco (honorarios y cambios de gerente), salvo el de sustitución de gerente de Mercado Fondo.
 
-**D. Planilla.** Para las 286 clases de los 82 fondos: primer día con PN positivo, último día con PN relevante y saltos diarios de más de $5 mil millones que superan la mitad del PN (`Data/raw/FondosCNV/vinculos_psp/planilla_eventos_clase.csv`: 247 altas, 44 bajas, 2.319 saltos).
+**D. Planilla.** Para las 286 clases de los 82 fondos: primer día con PN positivo, último día con PN relevante y saltos diarios de más de $5 mil millones que superan la mitad del PN (`Data/raw/FondosCNV/vinculos_psp/planilla_eventos_clase.csv`: 247 altas, 44 bajas, 2.319 saltos). El 4 de noviembre se agregó el cruce en sentido inverso (`07_planilla_vs_vinculos.py`): cada vínculo se compara con el alta y la baja de su clase en la planilla, y cada clase con plata que ningún vínculo cubre se lista con los convenios y hechos relevantes presentados en los 120 días alrededor de su alta. Los resultados están en la sección 4.
 
 **C. TyC y Wayback.** Para 21 dominios de billeteras se pidieron a la API CDX de la Wayback Machine todas las capturas de páginas de legales, términos, cuenta remunerada, rendimientos, ayuda y preguntas frecuentes, se bajó una por trimestre y por URL (y una por mes para las URL conocidas de TyC) y se buscó en el texto el nombre de alguno de los 82 fondos o de sus gerentes. Wayback estuvo caída o muy lenta buena parte de la sesión del 3 y 4 de noviembre (503 intermitentes), así que el barrido quedó incompleto: cubrió Personal Pay, Prex, Claro Pay, AstroPay, Lemon (lemon.me y digifin.ghost.io), Global66, Ualá, Naranja X, Fiwind, Cocos, Reba, Cresium, ARQ, Mercado Pago, Belo y Buenbit; y también Ripio, N1U, Ank, Cencopay, Yoy, Lemon Cash y Let'sBit, sin ningún hallazgo. Las páginas renderizadas con JavaScript (Lemon, Ualá antes de 2024, Naranja X, Fiwind, Belo, Reba) no dejan texto en las capturas, y ahí el método no ve nada. Las 1.486 capturas revisadas, con lo que encontró cada una o la marca de que no encontró nada, están en `Data/raw/FondosCNV/vinculos_psp/wayback_capturas.csv`.
 
@@ -36,7 +36,7 @@ Las aplica `06_vinculos_psp.py`; se transcriben para que la tabla se pueda audit
 
 ## 3. Resultado
 
-22 vínculos de 15 billeteras: 13 confirmados, 8 probables y 1 indicio. Inicios: 7 por alta en planilla, 7 por convenio, 1 por salto en planilla, 1 por hecho relevante, 5 observados en TyC y 1 de prensa.
+23 vínculos de 15 billeteras: 12 confirmados, 10 probables y 1 indicio. Inicios: 7 por alta en planilla, 7 por convenio, 1 por salto en planilla, 1 por hecho relevante, 6 observados en TyC y 1 de prensa.
 
 | Billetera | Fondo y clase | Integrado | Desde (tipo) | Hasta | Nivel |
 |---|---|:-:|---|---|---|
@@ -106,6 +106,12 @@ Durante 2022 hay seis fondos tratados (Mercado Fondo, SBS Ahorro Pesos por Ualá
 
 **Agentes nuevos con muchos convenios de money market.** Alynk (SBS Ahorro Pesos abr-2021, MEGAQM ago-2024, y una docena más en 2024 a 2026), Don Capital, Truegrit Capital, Les Cinq Capital, Greenfield Capital Markets, Cruzando Fronteras (Consultatio Zero y MEGAQM Pesos, may-2025), Incapital (Vinci Compass Liquidez, nov-2025), Quilmes Bursátil, Wise Capital Securities, LS Capital. Por el patrón (muchos convenios recientes, sin cartera propia) parecen colocadores de fintech, pero no identifiqué qué billetera hay detrás de cada uno. Son el primer lugar donde buscar los vínculos que faltan en 2021 y 2022.
 
+**El cruce con la planilla no mueve ninguna fecha.** `vinculos_vs_planilla.csv` tiene una fila por vínculo. De los 14 vínculos con clase identificada, los siete fechados por planilla coinciden por construcción; los tres fechados por convenio reciben plata a los 0 (Ualá), 2 (Mercado Fondo Ahorro) y 7 días (Personal Pay, clase X), lo que respalda usar el convenio como inicio operativo. AstroPay en Consultatio Zero D es el único caso en que la planilla precede a la captura de TyC (851 días), y ya está tratado como spell aparte sin billetera identificada. Prex en Allaria Ahorro A cae en una clase general con plata desde 2020, así que la planilla no dice nada de Prex. Los dos tramos de Mercado Fondo A se juzgan como uno solo. Los nueve vínculos sin clase (Fiwind, Reba, Claro Pay, Cresium, ARQ, Lemon en Adcap, Ualá en SBS) no se pueden validar por planilla; para ellos el archivo lista qué clases del fondo tenían plata durante la vigencia. Ningún fin fijado queda contradicho por una clase que siga con PN.
+
+**No hay clases huérfanas que escondan una billetera.** `clases_huerfanas.csv` lista las clases con PN máximo mayor a $5 mil millones que ningún vínculo cubre y que no nacieron con el fondo ni son del blanqueo de 2024: 31 clases. Las más grandes son clases institucionales o de tramos por monto: SBS Ahorro Pesos D (alta nov-2021, 44 % del fondo) es por reglamento la clase de personas jurídicas con monto mínimo; Delta Pesos D (abr-2022) es un tramo por inversión total; Fima Premium C y las de Pionero, Balanz y Super Ahorro son clases mayoristas. Los convenios presentados alrededor de cada alta son de agentes bursátiles y bancos (Estructuras Financieras Regionales, Buenos Aires Valores, Centaurus, Aurum, Nuevo Banco de Entre Ríos), no de billeteras. El resultado es negativo pero útil: fuera de Consultatio Zero D, no queda en la planilla una clase grande con alta posterior a 2020 que pida una billetera que no tengamos. Lo que sí deja en claro es que el float de las billeteras que no tienen clase propia (Lemon en Adcap en 2022 y 2023, Ualá en SBS, Claro Pay) está mezclado en clases generales y no se puede medir por planilla.
+
+**Una clase de `psp_clases_reglamento.csv` está mal etiquetada.** Adcap Ahorro Pesos I quedó como clase PSP por el patrón "corresponderán a la clase" tomado del párrafo anterior; el reglamento la define como suscripciones de otros fondos comunes a través del administrador o de Adcap Securities. No se usa en ningún vínculo, pero conviene sacarla si la tabla se publica.
+
 ## 5. Inconsistencias (no resueltas)
 
 1. **SBS Ahorro Pesos.** El reglamento de 2020 (res. 20640, 19-feb-2020) crea una clase X para PSP. La planilla no tiene clase X: tiene A, B, C y D, con C y D desde el 9-nov-2021. No sé en qué clase están Claro Pay ni, antes, Ualá.
@@ -138,6 +144,8 @@ Durante 2022 hay seis fondos tratados (Mercado Fondo, SBS Ahorro Pesos por Ualá
 | `Data/crosswalks/psp_fci_vinculos.csv` | 23 spells billetera, fondo, clase; se deriva con `06_vinculos_psp.py` |
 | `Data/crosswalks/psp_fondo_semana.csv` | dummy fondo por semana; `04_dummy_psp.py` |
 | `Data/crosswalks/psp_clases_reglamento.csv` | 65 clases de canal PSP en 27 fondos, con resolución y fecha |
+| `Data/crosswalks/vinculos_vs_planilla.csv` | cada vínculo contra el alta y la baja de su clase en la planilla; `07_planilla_vs_vinculos.py` |
+| `Data/crosswalks/clases_huerfanas.csv` | 31 clases con plata que ningún vínculo cubre, con convenios y hechos relevantes cercanos al alta; mismo script |
 | `Code/build/FondosCNV/cnv_browser_scraper.js` | funciones de navegador con las que se armaron los índices |
 | `Data/raw/FondosCNV/vinculos_psp/` (fuera de git) | registro de agentes, presentaciones, formularios AIF, texto de reglamentos y hechos relevantes, eventos de la planilla |
 | `Data/raw/FondosCNV/documentos/<lfc>/` (fuera de git) | 542 adjuntos de reglamentos desde 2019 |
