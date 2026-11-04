@@ -4,7 +4,7 @@ Nota de trabajo. Primera versión del 15 de octubre de 2026; segunda ronda del 3
 
 ## 1. Qué cambió en la segunda ronda
 
-La primera ronda produjo una tabla de 18 vínculos cargada a mano, con dos fuentes por fila. La segunda ronda separa la evidencia de la inferencia: `psp_fci_evidencias.csv` tiene una fila por documento o por dato de la planilla (51 filas, con cita literal, URL y archivo local), y `psp_fci_vinculos.csv` se deriva de ahí con reglas fijas en `Code/build/FondosCNV/06_vinculos_psp.py`. La tabla de vínculos no se edita a mano: si falta algo se agrega una evidencia en `05_evidencias_psp.py` y se vuelve a correr. `04_dummy_psp.py` convierte los vínculos en la dummy fondo por semana.
+La primera ronda produjo una tabla de 18 vínculos cargada a mano, con dos fuentes por fila. La segunda ronda separa la evidencia de la inferencia: `psp_fci_evidencias.csv` tiene una fila por documento o por dato de la planilla (59 filas, con cita literal, URL y archivo local), y `psp_fci_vinculos.csv` se deriva de ahí con reglas fijas en `Code/build/FondosCNV/06_vinculos_psp.py`. La tabla de vínculos no se edita a mano: si falta algo se agrega una evidencia en `05_evidencias_psp.py` y se vuelve a correr. `04_dummy_psp.py` convierte los vínculos en la dummy fondo por semana.
 
 Además se hicieron tres barridos sistemáticos que la primera ronda no tenía:
 
@@ -14,7 +14,7 @@ Además se hicieron tres barridos sistemáticos que la primera ronda no tenía:
 
 **D. Planilla.** Para las 286 clases de los 82 fondos: primer día con PN positivo, último día con PN relevante y saltos diarios de más de $5 mil millones que superan la mitad del PN (`Data/raw/FondosCNV/vinculos_psp/planilla_eventos_clase.csv`: 247 altas, 44 bajas, 2.319 saltos).
 
-**C. TyC y Wayback.** Quedó pendiente: la Wayback Machine respondió 503 ("Temporarily Offline") durante toda la sesión del 3 de noviembre, tanto la API CDX como las capturas. Las evidencias de TyC y Wayback que están en la tabla son las de la primera ronda. El scanner quedó escrito en `cnv_browser_scraper.js` (función `capturasCDX`) para correrlo cuando vuelva.
+**C. TyC y Wayback.** Para 21 dominios de billeteras se pidieron a la API CDX de la Wayback Machine todas las capturas de páginas de legales, términos, cuenta remunerada, rendimientos, ayuda y preguntas frecuentes, se bajó una por trimestre y por URL (y una por mes para las URL conocidas de TyC) y se buscó en el texto el nombre de alguno de los 82 fondos o de sus gerentes. Wayback estuvo caída o muy lenta buena parte de la sesión del 3 y 4 de noviembre (503 intermitentes), así que el barrido quedó incompleto: cubrió Personal Pay, Prex, Claro Pay, AstroPay, Lemon (lemon.me y digifin.ghost.io), Global66, Ualá, Naranja X, Fiwind, Cocos, Reba, Cresium, ARQ, Mercado Pago, Belo y Buenbit; faltan Ripio, N1U, Ank, Cencopay, Yoy, Lemon Cash y Let'sBit. Las páginas renderizadas con JavaScript (Lemon, Ualá antes de 2024, Naranja X, Fiwind, Belo, Reba) no dejan texto en las capturas, y ahí el método no ve nada. Las 456 capturas revisadas con lo que encontró cada una están en `Data/raw/FondosCNV/vinculos_psp/wayback_capturas.csv`.
 
 Los índices crudos de A y B (presentaciones, formularios, adjuntos con guid, texto extraído) quedaron en `Data/raw/FondosCNV/vinculos_psp/`, fuera de git, y los adjuntos en `Data/raw/FondosCNV/documentos/<lfc>/`. Cualquier fila se puede verificar abriendo `https://aif2.cnv.gov.ar/Presentations/publicview/{guid}`.
 
@@ -49,8 +49,9 @@ Las aplica `06_vinculos_psp.py`; se transcriben para que la tabla se pueda audit
 | Fiwind | Delta Pesos | 0 | 13-ago-2025 (convenio) | | confirmado |
 | Fiwind | Toronto Trust Ahorro | 0 | 6-ago-2025 (convenio) | | probable |
 | Fiwind | Max Ahorro Pesos | 0 | 15-jul-2026 (convenio) | | probable |
-| Prex | Allaria Ahorro A | 0 | 26-sep-2023 (observada) | 11-jul-2025 | probable |
+| Prex | Allaria Ahorro A | 0 | 27-jul-2023 (observada) | 11-jul-2025 | probable |
 | Prex | Allaria Ahorro E | 0 | 14-jul-2025 (salto planilla) | | confirmado |
+| Lemon | Adcap Ahorro Pesos | 0 | 6-dic-2022 (observada; TyC del 13-oct-2022) | 11-nov-2024 | probable |
 | Lemon | Fima Premium P | 0 | 15-jul-2024 (planilla) | 22-jun-2026 | confirmado |
 | Lemon | Vinci Compass Liquidez F | 0 | 23-jun-2026 (planilla) | | confirmado |
 | AstroPay | Consultatio Zero | 0 | 20-may-2025 (observada) | | probable |
@@ -60,8 +61,8 @@ Las aplica `06_vinculos_psp.py`; se transcriben para que la tabla se pueda audit
 | Naranja X | Fima Premium N | 1 | 5-ago-2026 (planilla) | | confirmado |
 | Cocos | Cocos Ahorro A | 1 | 15-ene-2024 (planilla) | | confirmado |
 | Reba | MAF Money Market | 0 | 28-oct-2022 (convenio) | | probable |
-| Cresium | MAF Money Market | 0 | 15-oct-2026 (observada) | | probable |
-| ARQ (DolarApp) | MEGAQM Pesos | 0 | 1-oct-2026 (observada) | | probable |
+| Cresium | MAF Money Market | 0 | 12-may-2026 (observada) | | probable |
+| ARQ (DolarApp) | MEGAQM Pesos | 0 | 13-abr-2026 (observada) | | probable |
 
 Mercado Fondo arranca el 19-feb-2020 porque ese es el primer día del fondo en la sección money market de la planilla; la relación con Mercado Pago existe desde la creación de las clases en noviembre de 2018, pero la planilla empieza en enero de 2020 y la primera captura del TyC que nombra el fondo es de noviembre de 2020. Es un inicio censurado por la izquierda, no una fecha de entrada.
 
@@ -74,19 +75,24 @@ Mercado Fondo arranca el 19-feb-2020 porque ese es el primer día del fondo en l
 | 2021S1 | 41 | 2 | 2 | 0 | 1 |
 | 2021S2 | 46 | 2 | 2 | 0 | 1 |
 | 2022S1 | 47 | 3 | 2 | 1 | 2 |
-| 2022S2 | 50 | 5 | 4 | 1 | 4 |
-| 2023S1 | 54 | 6 | 5 | 1 | 5 |
-| 2023S2 | 54 | 7 | 6 | 1 | 5 |
-| 2024S1 | 59 | 8 | 6 | 2 | 6 |
-| 2024S2 | 63 | 9 | 7 | 2 | 7 |
+| 2022S2 | 50 | 6 | 5 | 1 | 4 |
+| 2023S1 | 54 | 7 | 6 | 1 | 5 |
+| 2023S2 | 54 | 8 | 7 | 1 | 5 |
+| 2024S1 | 59 | 9 | 7 | 2 | 6 |
+| 2024S2 | 63 | 10 | 8 | 2 | 7 |
 | 2025S1 | 66 | 10 | 7 | 4 | 8 |
 | 2025S2 | 68 | 11 | 7 | 4 | 10 |
-| 2026S1 | 62 | 11 | 8 | 3 | 10 |
-| 2026S2 | 65 | 11 | 7 | 4 | 10 |
+| 2026S1 | 62 | 12 | 9 | 3 | 10 |
+| 2026S2 | 65 | 12 | 8 | 4 | 10 |
 
-Durante 2022 hay cinco fondos tratados (Mercado Fondo, SBS Ahorro Pesos por Ualá vía prensa, Ualintec, Delta Pesos desde diciembre y MAF Money Market por Reba desde octubre), cuatro con inicio estricto. Antes de agosto de 2023 son seis, al sumarse la clase D de Consultatio Zero en enero de 2023. El salto grande sigue siendo posterior a 2023.
+Durante 2022 hay seis fondos tratados (Mercado Fondo, SBS Ahorro Pesos por Ualá vía prensa, Ualintec, Delta Pesos desde diciembre, MAF Money Market por Reba desde octubre y Adcap Ahorro Pesos por Lemon desde el cuarto trimestre), cuatro con inicio estricto. Antes de agosto de 2023 son siete, al sumarse la clase D de Consultatio Zero en enero de 2023. El salto grande sigue siendo posterior a 2023.
 
 ## 4. Hallazgos de la segunda ronda
+
+**Lemon usaba Adcap Ahorro Pesos desde octubre de 2022.** El anexo de términos y condiciones "money market" de Digifin, fechado el 13 de octubre de 2022 y capturado el 6 de diciembre de 2022, dice que las inversiones se hacen en el FCI Adcap Ahorro Pesos Fondo de Dinero a través de Adcap Securities Argentina S.A. Es el primer vínculo no integrado documentado antes de 2023 que no es Mercado Pago, y no estaba en la primera ronda. El contrato de adhesión de agosto de 2024 ya nombra la clase P de Fima Premium, con cuenta cuotapartista en Banco Coinag; el paso de un fondo al otro no se ve en la planilla de Adcap (la clase PSP H casi no tiene plata y la A es chica), así que el float de Lemon en 2022 y 2023 era pequeño o entró por una clase genérica.
+
+**Personal Pay y Prex se fechan antes.** La página de cuentas remuneradas de Personal Pay nombra Delta Pesos desde su primera captura, el 17 de marzo de 2023, diez días después del lanzamiento del producto; la ayuda de Prex nombra a Allaria Ledesma desde el 27 de julio de 2023, seis días después del anuncio en prensa. Las dos son cotas superiores que caen muy cerca del lanzamiento real.
+
 
 **Los convenios registran ACDI y gerente, no billetera.** De los 971 convenios, sólo los de agentes que son la propia billetera identifican el vínculo: Mercado Pago Inversiones (desde marzo de 2025), Ualá Inversiones (febrero de 2022), Fiwind Capital (agosto de 2025), Reba (octubre de 2022) y Cocos Capital. Personal Pay, Prex, Lemon, Claro Pay, AstroPay y Global66 colocan a través de terceros y no aparecen en ningún formulario. La asignación billetera a fondo sigue dependiendo de los TyC, como anticipaba la primera ronda.
 
@@ -118,7 +124,8 @@ Durante 2022 hay cinco fondos tratados (Mercado Fondo, SBS Ahorro Pesos por Ual�
 - Reba (28-oct-2022, MAF Money Market y Transatlántica): el convenio existe, pero no hay TyC que diga que el saldo de la app se invierte en el fondo. Puede ser sólo oferta de inversión. Igual con Fiwind y Toronto Trust Ahorro, y con Cocos y los fondos de terceros.
 - Prex en la clase A de Allaria Ahorro entre 2023 y 2025: la clase no es exclusiva de PSP y el inicio es observado; el flujo de la clase A en ese período mezcla a Prex con otros minoristas.
 - Qué billetera hay detrás de Alynk, Don Capital, Truegrit, Les Cinq, Greenfield, Cruzando Fronteras, Incapital, Quilmes Bursátil, Wise Capital Securities y LS Capital.
-- Ualá con SBS (2019 a 2021): sólo prensa; ningún ACDI de Ualá existía y no hay convenio que lo documente.
+- Ualá con SBS (2019 a 2021): sólo prensa; ningún ACDI de Ualá existía y no hay convenio que lo documente. Las capturas de uala.com.ar/inversiones de 2020 a 2024 no traen texto (página renderizada con JavaScript).
+- Lemon en Adcap Ahorro Pesos (oct-2022 a 2024): una sola captura del TyC y sin rastro en la planilla; el fin (11-nov-2024) es la primera captura que nombra Fima Premium, aunque la clase P recibe plata desde el 15-jul-2024.
 - Naranja X: falta una segunda fuente de la billetera; su TyC no nombra FCI.
 - 80 adjuntos de reglamentos son escaneos sin texto; pueden esconder clases PSP anteriores a 2022 (Pellegrini Renta Pesos C de 2021, por ejemplo, sólo aparece en documentos de 2024 en adelante).
 - La planilla empieza en enero de 2020: todo inicio anterior está censurado.
@@ -127,8 +134,8 @@ Durante 2022 hay cinco fondos tratados (Mercado Fondo, SBS Ahorro Pesos por Ual�
 
 | Archivo | Qué es |
 |---|---|
-| `Data/crosswalks/psp_fci_evidencias.csv` | 51 evidencias con cita, URL y archivo local; se genera con `05_evidencias_psp.py` |
-| `Data/crosswalks/psp_fci_vinculos.csv` | 22 spells billetera, fondo, clase; se deriva con `06_vinculos_psp.py` |
+| `Data/crosswalks/psp_fci_evidencias.csv` | 59 evidencias con cita, URL y archivo local; se genera con `05_evidencias_psp.py` |
+| `Data/crosswalks/psp_fci_vinculos.csv` | 23 spells billetera, fondo, clase; se deriva con `06_vinculos_psp.py` |
 | `Data/crosswalks/psp_fondo_semana.csv` | dummy fondo por semana; `04_dummy_psp.py` |
 | `Data/crosswalks/psp_clases_reglamento.csv` | 65 clases de canal PSP en 27 fondos, con resolución y fecha |
 | `Code/build/FondosCNV/cnv_browser_scraper.js` | funciones de navegador con las que se armaron los índices |

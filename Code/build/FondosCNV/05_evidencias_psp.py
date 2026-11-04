@@ -134,6 +134,10 @@ add(*PP, "Delta Pesos", 536, 63473, "X", 3919, "2022-12-15", "convenio", "inicio
 add(*PP, "Delta Pesos", 536, 63473, "X", 3919, "2022-12-22", "planilla_alta", "inicio",
     "primer dia con PN positivo de la clase X ($0,3 millones); el PN despega en feb-mar 2023", PLAN, PARQ,
     "Consistente con el lanzamiento de rendimientos de Personal Pay del 7-mar-2023 segun prensa.")
+add(*PP, "Delta Pesos", 536, 63473, "", None, "2023-03-17", "tyc_wayback", "vigente",
+    "Personal Pay ofrece el servicio saldos remunerados por medio del FCI Delta Pesos; reglamento en deltaam.com.ar",
+    "https://web.archive.org/web/20230317102110/https://personalpay.com.ar/cuentas-remuneradas", "",
+    "Primera captura de /cuentas-remuneradas, diez dias despues del lanzamiento del producto (7-mar-2023 segun prensa). Las capturas siguientes (may-2023 a feb-2026) nombran el mismo fondo; las preguntas frecuentes nombran a Delta Asset Management desde ene-2024.")
 add(*PP, "Delta Pesos", 536, 63473, "X", 3919, "2026-01-26", "tyc_wayback", "vigente",
     "preguntas frecuentes de saldos remunerados: el dinero se invierte en el FCI Delta Pesos administrado por Delta Asset Management",
     "https://web.archive.org/web/20260126032646/https://www.personalpay.com.ar/_next/data/qx2qxb6jNNM0nKogNhWz0/preguntas-frecuentes/saldos-remunerados.json?page=preguntas-frecuentes&page=saldos-remunerados", "",
@@ -164,6 +168,10 @@ add(*FW, "Max Ahorro Pesos", 1288, 85371, "", None, "2026-07-15", "convenio", "i
 # Prex
 # ---------------------------------------------------------------------------
 PX = ("Prex", "Prex Card S.A.S.", "33716797959")
+add(*PX, "Allaria Ahorro", 584, 63527, "A", 837, "2023-07-27", "tyc_wayback", "vigente",
+    "los rendimientos se obtienen porque tu saldo se invierte en un fondo comun de inversion de liquidez de Allaria Ledesma Fondos Administrados SGFCI",
+    "https://web.archive.org/web/20230727/https://www.prexcard.com.ar/ayuda", "",
+    "Pagina de ayuda de Prex; primera captura con el texto, seis dias despues del anuncio en prensa (iProUP 21-jul-2023). Capturas de nov-2023, feb, may y jul-2024 repiten el texto. No nombra el fondo exacto ni la clase; clase A por inferencia hasta el salto a la E.")
 add(*PX, "Allaria Ahorro", 584, 63527, "A", 837, "2023-09-26", "tyc_wayback", "vigente",
     "cuenta remunerada de Prex: Fondo Comun de Inversion de liquidez de Allaria Ledesma",
     "https://web.archive.org/web/20230926051139/https://www.prexcard.com.ar/cuenta-remunerada", "",
@@ -184,6 +192,18 @@ add(*PX, "Allaria Ahorro", 584, 63527, "E", 5127, "2025-09-01", "tyc_wayback", "
 # Lemon
 # ---------------------------------------------------------------------------
 LM = ("Lemon", "Digifin S.A. (ex Findi S.A.)", "30715735608")
+add(*LM, "Adcap Ahorro Pesos Fondo de Dinero", 1106, 81208, "", None, "2022-12-06", "tyc_wayback", "inicio",
+    "Anexo I, terminos y condiciones money market (13-oct-2022): inversiones en el FCI Adcap Ahorro Pesos Fondo de Dinero a traves de Adcap Securities Argentina S.A.",
+    "https://web.archive.org/web/20221206/https://digifin.ghost.io/anexo-i-terminos-y-condiciones-money-market/", "",
+    "Unica captura de la pagina; el texto esta fechado 13-oct-2022 (fecha de publicacion del anexo). Primer vinculo no integrado de Lemon, anterior a Fima Premium. Clase no nombrada; la clase PSP H del fondo casi no tiene PN, asi que el float habra entrado por la clase A, que es chica (menos de $1.000 millones hasta 2023).")
+add(*LM, "Adcap Ahorro Pesos Fondo de Dinero", 1106, 81208, "", None, "2024-11-11", "tyc_wayback", "fin",
+    "contrato de adhesion money market (PDF de ago-2024): cuenta cuotapartista en Banco Coinag e inversion en cuotapartes clase P de Fima Premium",
+    "https://web.archive.org/web/20241111id_/https://digifin.ghost.io/content/files/2024/08/_DIGIFIN-S.A.---CONTRATO-DE-ADHESIO-N---LEY-24.240---Money-Market--1-.pdf", "",
+    "Primera captura que nombra otro fondo. El cambio real es anterior: la clase P de Fima Premium recibe plata desde el 15-jul-2024 y el PDF es de agosto de 2024. El TyC de nov-2023 no nombra fondo.")
+add(*LM, "Fima Premium", 445, 63383, "P", 4556, "2024-11-11", "tyc_wayback", "vigente",
+    "contrato de adhesion money market (PDF de ago-2024): el usuario instruye la inversion de su saldo en cuotapartes clase P de Fima Premium, via cuenta cuotapartista en Banco Coinag",
+    "https://web.archive.org/web/20241111id_/https://digifin.ghost.io/content/files/2024/08/_DIGIFIN-S.A.---CONTRATO-DE-ADHESIO-N---LEY-24.240---Money-Market--1-.pdf", "",
+    "Identifica al colocador: Banco Coinag (ACDI 100176), que no registra convenios en su ficha de la CNV.")
 add(*LM, "Fima Premium", 445, 63383, "P", 4556, "2023-12-15", "reglamento", "vigente",
     "clase P: suscripciones realizadas por cualquier clase de sujeto por canales digitales de proveedores de servicios de pago inscriptos en el BCRA",
     AIF + "03C7F512-7400-40E5-BBB2-9B277FC696C1", "documentos/63383/",
@@ -219,10 +239,13 @@ add(*AP, "Consultatio Zero", 1158, 82292, "D", 3924, "2022-09-27", "reglamento",
 add("(no identificada)", "", "", "Consultatio Zero", 1158, 82292, "D", 3924, "2023-01-20", "planilla_alta", "inicio",
     "primer dia con PN positivo de la clase D; llega a $201 mil millones", PLAN, PARQ,
     "Algun PSP usa la clase D desde ene-2023, mas de dos anios antes de la primera captura de AstroPay. Billetera no identificada: a auditar. ACA Valores tiene convenio con Southern Trust para Consultatio Zero desde el 3-oct-2022 (AIF 695B7363).")
-add(*AP, "Consultatio Zero", 1158, 82292, "D", 3924, "2025-05-20", "tyc_wayback", "vigente",
+add(*AP, "Consultatio Zero", 1158, 82292, "", None, "2025-05-20", "tyc_wayback", "vigente",
     "TyC earnings-argentina de AstroPay: los fondos se invierten en ST Zero FCI, administrado por Southern Trust",
     "https://web.archive.org/web/20250520204114/https://www.astropay.com/rest-of-the-world/earnings-argentina", "",
-    "Capturas del 20-may-2025 al 18-may-2026. Clase D segun prensa (iProfesional 1-oct-2025).")
+    "Capturas del 20-may-2025 al 18-may-2026. El TyC sigue nombrando a Southern Trust aunque el fondo ya figura como Consultatio Zero de One618. No nombra la clase.")
+add(*AP, "Consultatio Zero", 1158, 82292, "D", 3924, "2025-10-01", "prensa", "vigente",
+    "iProfesional, 1-oct-2025: AstroPay remunera saldos con la clase D de Consultatio Zero",
+    "", "", "Solo prensa para la clase. La clase D tiene saltos de PN muy grandes en 2026 (de 1,5 a 95 mil millones dentro del mes): no parece solo float minorista de una billetera.")
 
 # ---------------------------------------------------------------------------
 # Claro Pay
@@ -285,6 +308,10 @@ add(*RB, "MAF Money Market", 637, 63584, "", None, "2022-10-28", "convenio", "in
 # ---------------------------------------------------------------------------
 # Cresium
 # ---------------------------------------------------------------------------
+add("Cresium", "Cresium S.A.", "30718456602", "MAF Money Market", 637, 63584, "", None, "2026-05-12", "tyc_wayback", "vigente",
+    "pagina de cuenta remunerada de Cresium: fondo administrado por Mariva Asset Management",
+    "https://web.archive.org/web/20260512/https://cresium.com/productos/cuenta-remunerada", "",
+    "Primera captura del sitio con el nombre de la gerente; preguntas frecuentes del mismo dia en igual sentido.")
 add("Cresium", "Cresium S.A.", "30718456602", "MAF Money Market", 637, 63584, "", None, "2026-10-15", "tyc", "vigente",
     "TyC de Cresium: los saldos de la Cuenta Virtual se invierten en MAF Money Market",
     "https://cresium.com/terminos", "",
@@ -294,6 +321,10 @@ add("Cresium", "Cresium S.A.", "30718456602", "MAF Money Market", 637, 63584, ""
 # ARQ (DolarApp)
 # ---------------------------------------------------------------------------
 AQ = ("ARQ (DolarApp)", "Garpa S.A.", "30716589575")
+add(*AQ, "MEGAQM Pesos", 737, 63693, "", None, "2026-04-13", "tyc_wayback", "vigente",
+    "legales de ARQ: FCI MEGAQM Pesos, gerente MEGA QM",
+    "https://web.archive.org/web/20260413/https://www.arqfinance.com/es-AR/legal", "",
+    "Primera captura de /legal con el nombre del fondo; el blog lo nombra desde abr-2026.")
 add(*AQ, "MEGAQM Pesos", 737, 63693, "", None, "2026-10-01", "tyc", "vigente",
     "ayuda de ARQ, cuenta de rendimientos en pesos: FCI MEGAQM Pesos, gerente MEGA QM",
     "https://www.arqfinance.com/es-AR/help/articles/what-is-the-earnings-account-in-ars", "",
