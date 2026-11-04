@@ -30,13 +30,15 @@ Las aplica `06_vinculos_psp.py`; se transcriben para que la tabla se pueda audit
 
 *Nivel.* Confirmado si hay al menos dos familias de fuentes independientes (CNV, planilla, billetera) y una de ellas es CNV o planilla; probable si hay una sola familia que no sea prensa; indicio si sólo hay prensa. Un reglamento cuenta como fuente CNV sólo si la clase que define aparece también en una fuente de la billetera o de la planilla (el caso de Fima Premium P con Lemon). Si la billetera no nombra la clase, el reglamento no suma, porque define un canal y no un vínculo.
 
+*Tipo de vínculo.* Un convenio de colocación prueba que la billetera puede vender el fondo, no que el saldo de la cuenta se invierta en él. Si la única fuente de un spell es el convenio (ninguna TyC, planilla, hecho relevante ni nota de prensa habla del vínculo), `tipo_vinculo` queda en `oferta_inversion`; en los demás casos, `saldo_remunerado`. Hoy son tres: Fiwind con Toronto Trust Ahorro y con Max Ahorro Pesos, y Reba con MAF Money Market. La dummy principal los deja afuera; `psp_any_amplia` los incluye. La distinción está pendiente de discusión.
+
 *Integración.* `integrado` sale de la propiedad de la gerente (tabla `GRUPOS` en el script), no de las evidencias. Mercado Fondo es no integrado hasta el 31 de mayo de 2025 (gerente Industrial Asset Management) e integrado desde el 1 de junio (Mercado Pago Asset Management). Los demás integrados son Ualá, Naranja X y Cocos.
 
-*Dummy.* `psp_fondo_semana.csv` marca `psp_any = 1` en la semana (cierre viernes) si algún vínculo del fondo está vigente: inicio hasta el viernes y fin vacío o posterior al lunes. `psp_any_estricta` sólo cuenta inicios de tipo convenio, planilla o hecho relevante, y deja afuera los observados en TyC y los de prensa. `psp_int` y `psp_noint` separan por `integrado`; `n_vinculos` cuenta los vigentes.
+*Dummy.* `psp_fondo_semana.csv` marca `psp_any = 1` en la semana (cierre viernes) si algún vínculo del fondo está vigente: inicio hasta el viernes y fin vacío o posterior al lunes. `psp_any_estricta` sólo cuenta inicios de tipo convenio, planilla o hecho relevante, y deja afuera los observados en TyC y los de prensa. `psp_int` y `psp_noint` separan por `integrado`; `n_vinculos` cuenta los vigentes. Todas estas columnas cuentan sólo vínculos de saldo remunerado; `psp_any_amplia` agrega los de oferta de inversión.
 
 ## 3. Resultado
 
-23 vínculos de 15 billeteras: 12 confirmados, 10 probables y 1 indicio. Inicios: 7 por alta en planilla, 7 por convenio, 1 por salto en planilla, 1 por hecho relevante, 6 observados en TyC y 1 de prensa.
+23 vínculos de 15 billeteras: 12 confirmados, 10 probables y 1 indicio; 20 de saldo remunerado y 3 de oferta de inversión. Inicios: 7 por alta en planilla, 7 por convenio, 1 por salto en planilla, 1 por hecho relevante, 6 observados en TyC y 1 de prensa.
 
 | Billetera | Fondo y clase | Integrado | Desde (tipo) | Hasta | Nivel |
 |---|---|:-:|---|---|---|
@@ -66,26 +68,26 @@ Las aplica `06_vinculos_psp.py`; se transcriben para que la tabla se pueda audit
 
 Mercado Fondo arranca el 19-feb-2020 porque ese es el primer día del fondo en la sección money market de la planilla; la relación con Mercado Pago existe desde la creación de las clases en noviembre de 2018, pero la planilla empieza en enero de 2020 y la primera captura del TyC que nombra el fondo es de noviembre de 2020. Es un inicio censurado por la izquierda, no una fecha de entrada.
 
-**Cobertura por semestre** (fondos con al menos una semana con `psp_any = 1`, sobre los fondos presentes en el panel):
+**Cobertura por semestre** (fondos con al menos una semana con la dummy en 1, sobre los fondos presentes en el panel; `psp_any` y sus derivadas cuentan sólo vínculos de saldo remunerado, `amplia` suma los de oferta de inversión):
 
-| Semestre | Fondos | psp_any | no integrados | integrados | estricta |
-|---|---:|---:|---:|---:|---:|
-| 2020S1 | 34 | 2 | 2 | 0 | 1 |
-| 2020S2 | 39 | 2 | 2 | 0 | 1 |
-| 2021S1 | 41 | 2 | 2 | 0 | 1 |
-| 2021S2 | 46 | 2 | 2 | 0 | 1 |
-| 2022S1 | 47 | 3 | 2 | 1 | 2 |
-| 2022S2 | 50 | 6 | 5 | 1 | 4 |
-| 2023S1 | 54 | 7 | 6 | 1 | 5 |
-| 2023S2 | 54 | 8 | 7 | 1 | 5 |
-| 2024S1 | 59 | 9 | 7 | 2 | 6 |
-| 2024S2 | 63 | 10 | 8 | 2 | 7 |
-| 2025S1 | 66 | 10 | 7 | 4 | 8 |
-| 2025S2 | 68 | 11 | 7 | 4 | 10 |
-| 2026S1 | 62 | 12 | 9 | 3 | 10 |
-| 2026S2 | 65 | 12 | 8 | 4 | 10 |
+| Semestre | Fondos | psp_any | no integrados | integrados | estricta | amplia |
+|---|---:|---:|---:|---:|---:|---:|
+| 2020S1 | 34 | 2 | 2 | 0 | 1 | 2 |
+| 2020S2 | 39 | 2 | 2 | 0 | 1 | 2 |
+| 2021S1 | 41 | 2 | 2 | 0 | 1 | 2 |
+| 2021S2 | 46 | 2 | 2 | 0 | 1 | 2 |
+| 2022S1 | 47 | 3 | 2 | 1 | 2 | 3 |
+| 2022S2 | 50 | 5 | 4 | 1 | 3 | 6 |
+| 2023S1 | 54 | 6 | 5 | 1 | 4 | 7 |
+| 2023S2 | 54 | 7 | 6 | 1 | 4 | 8 |
+| 2024S1 | 59 | 8 | 6 | 2 | 5 | 9 |
+| 2024S2 | 63 | 9 | 7 | 2 | 6 | 10 |
+| 2025S1 | 66 | 9 | 6 | 4 | 7 | 10 |
+| 2025S2 | 68 | 9 | 5 | 4 | 8 | 11 |
+| 2026S1 | 62 | 11 | 8 | 3 | 8 | 12 |
+| 2026S2 | 65 | 11 | 7 | 4 | 8 | 12 |
 
-Durante 2022 hay seis fondos tratados (Mercado Fondo, SBS Ahorro Pesos por Ualá vía prensa, Ualintec, Delta Pesos desde diciembre, MAF Money Market por Reba desde octubre y Adcap Ahorro Pesos por Lemon desde el cuarto trimestre), cuatro con inicio estricto. Antes de agosto de 2023 son siete, al sumarse la clase D de Consultatio Zero en enero de 2023. El salto grande sigue siendo posterior a 2023.
+Durante 2022 hay cinco fondos tratados con saldo remunerado (Mercado Fondo, SBS Ahorro Pesos por Ualá vía prensa, Ualintec, Delta Pesos desde diciembre y Adcap Ahorro Pesos por Lemon desde el cuarto trimestre), tres con inicio estricto; MAF Money Market por Reba (octubre de 2022) queda como oferta de inversión. Antes de agosto de 2023 son seis, al sumarse la clase D de Consultatio Zero en enero de 2023. El salto grande sigue siendo posterior a 2023.
 
 ## 4. Hallazgos de la segunda ronda
 

@@ -30,6 +30,9 @@ Reglas
   nivel:  confirmado si hay al menos dos familias de fuentes independientes
           (cnv, planilla, billetera) y una es cnv o planilla; probable si hay
           una sola familia que no sea prensa; indicio si solo hay prensa.
+  tipo_vinculo: saldo_remunerado si alguna fuente distinta del reglamento
+          habla del vinculo (TyC, planilla, hecho relevante o prensa);
+          oferta_inversion si la unica fuente es un convenio de colocacion.
 
 gerente, grupo_gerente e integrado salen de la tabla GRUPOS (propiedad de la
 gerente, por fondo y por fecha), que es lo unico que no viene de las evidencias.
@@ -121,6 +124,12 @@ def armar_spell(bill, fondo, clase, g):
         nivel = "probable"
     else:
         nivel = "indicio"
+    # Tipo de vinculo. Un convenio de colocacion prueba que la billetera puede
+    # vender el fondo, no que el saldo de la cuenta se invierta en el. Si la
+    # unica fuente es el convenio (sin TyC, planilla, hecho relevante ni prensa
+    # que hablen del saldo), el vinculo queda como oferta de inversion.
+    tipos = set(g.tipo_fuente) - {"reglamento"}
+    tipo_vinc = "oferta_inversion" if tipos <= {"convenio"} else "saldo_remunerado"
     ger, grp, integ = grupo(bill, fondo, f_ini)
     return dict(
         billetera=bill, entidad_legal=g.entidad_legal.iloc[0], cuit_billetera=g.cuit_billetera.iloc[0],
@@ -128,7 +137,7 @@ def armar_spell(bill, fondo, clase, g):
         cod_cafci=int(g.cod_cafci.dropna().iloc[0]) if g.cod_cafci.notna().any() else pd.NA,
         gerente=ger, grupo_gerente=grp, integrado=integ,
         fecha_inicio=f_ini, tipo_fecha_inicio=t_ini, fecha_fin=f_fin, tipo_fecha_fin=t_fin,
-        nivel=nivel, evidencias=";".join(g.id_evidencia),
+        nivel=nivel, tipo_vinculo=tipo_vinc, evidencias=";".join(g.id_evidencia),
         notas="; ".join(n for n in g.notas.dropna().astype(str) if n)[:700],
     )
 
@@ -191,7 +200,7 @@ def main() -> None:
     v.to_csv(OUT, index=False)
     print(f"{len(v)} vinculos -> {OUT.relative_to(ROOT)}")
     print(v.nivel.value_counts().to_string())
-    cols = ["billetera", "fondo", "clase", "integrado", "fecha_inicio", "tipo_fecha_inicio", "fecha_fin", "tipo_fecha_fin", "nivel"]
+    cols = ["billetera", "fondo", "clase", "integrado", "fecha_inicio", "tipo_fecha_inicio", "fecha_fin", "tipo_fecha_fin", "nivel", "tipo_vinculo"]
     print(v[cols].to_string(index=False))
 
 
