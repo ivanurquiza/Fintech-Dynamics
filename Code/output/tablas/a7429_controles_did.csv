@@ -1,0 +1,13 @@
+control,outcome,semanas,beta,se,p,n_controles
+todas las clases,flujo semanal,8,-2.28,1.36,0.092,57
+todas las clases,nivel cuotapartes,8,15.86,4.18,0.0,57
+todas las clases,flujo semanal,12,-2.45,0.73,0.001,54
+todas las clases,nivel cuotapartes,12,15.33,4.92,0.002,54
+todas las clases,flujo semanal,26,-1.0,0.32,0.002,52
+todas las clases,nivel cuotapartes,26,14.5,7.44,0.051,52
+solo clases minoristas,flujo semanal,8,-5.17,1.58,0.001,18
+solo clases minoristas,nivel cuotapartes,8,12.72,4.2,0.002,18
+solo clases minoristas,flujo semanal,12,-3.62,0.98,0.0,17
+solo clases minoristas,nivel cuotapartes,12,12.68,5.3,0.017,17
+solo clases minoristas,flujo semanal,26,-1.64,0.49,0.001,17
+solo clases minoristas,nivel cuotapartes,26,12.08,7.88,0.125,17

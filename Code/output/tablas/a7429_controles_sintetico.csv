@@ -1,0 +1,5 @@
+pool,tratado,n_donantes,rmspe_pre,rmspe_post,brecha_media_post,brecha_8sem,ratio_post_pre,p_placebo,pesos
+todas,Mercado Fondo A,46,5.04,21.98,21.26,16.78,4.36,0.065,"461_G 0.45, 121_ 0.35, 774_B 0.08, 461_I 0.06"
+todas,SBS Ahorro Pesos A,46,8.67,10.65,-3.12,2.29,1.23,0.804,"665_A 0.35, 466_B 0.28, 1152_A 0.19, 659_A 0.13"
+minoristas,Mercado Fondo A,14,7.23,20.54,19.28,18.88,2.84,0.286,"121_ 0.44, 659_A 0.41, 1152_A 0.08, 244_ 0.03"
+minoristas,SBS Ahorro Pesos A,14,9.14,9.17,-2.52,3.49,1.0,0.929,"665_A 0.38, 165_A 0.31, 1152_A 0.18, 659_A 0.13"
