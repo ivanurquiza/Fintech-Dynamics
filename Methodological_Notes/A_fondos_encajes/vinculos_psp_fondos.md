@@ -1,10 +1,10 @@
 # Vínculos billetera, fondo money market y clase (2018 a 2026)
 
-Nota de trabajo. Primera versión del 15 de octubre de 2026; segunda ronda del 3 y 4 de noviembre de 2026. Acompaña a `Data/crosswalks/psp_fci_evidencias.csv`, `Data/crosswalks/psp_fci_vinculos.csv` y `Data/crosswalks/psp_fondo_semana.csv`. Documenta cómo se armaron las tablas, qué dice cada fuente, qué se infiere y qué no cierra con la planilla diaria.
+Nota de trabajo. Primera versión del 15 de octubre de 2026; segunda ronda del 3 y 4 de noviembre de 2026; búsqueda a fondo de Ualá y SBS el 26 de noviembre de 2026. Acompaña a `Data/crosswalks/psp_fci_evidencias.csv`, `Data/crosswalks/psp_fci_vinculos.csv` y `Data/crosswalks/psp_fondo_semana.csv`. Documenta cómo se armaron las tablas, qué dice cada fuente, qué se infiere y qué no cierra con la planilla diaria.
 
 ## 1. Qué cambió en la segunda ronda
 
-La primera ronda produjo una tabla de 18 vínculos cargada a mano, con dos fuentes por fila. La segunda ronda separa la evidencia de la inferencia: `psp_fci_evidencias.csv` tiene una fila por documento o por dato de la planilla (59 filas, con cita literal, URL y archivo local), y `psp_fci_vinculos.csv` se deriva de ahí con reglas fijas en `Code/build/FondosCNV/06_vinculos_psp.py`. La tabla de vínculos no se edita a mano: si falta algo se agrega una evidencia en `05_evidencias_psp.py` y se vuelve a correr. `04_dummy_psp.py` convierte los vínculos en la dummy fondo por semana.
+La primera ronda produjo una tabla de 18 vínculos cargada a mano, con dos fuentes por fila. La segunda ronda separa la evidencia de la inferencia: `psp_fci_evidencias.csv` tiene una fila por documento o por dato de la planilla (64 filas, con cita literal, URL y archivo local), y `psp_fci_vinculos.csv` se deriva de ahí con reglas fijas en `Code/build/FondosCNV/06_vinculos_psp.py`. La tabla de vínculos no se edita a mano: si falta algo se agrega una evidencia en `05_evidencias_psp.py` y se vuelve a correr. `04_dummy_psp.py` convierte los vínculos en la dummy fondo por semana.
 
 Además se hicieron tres barridos sistemáticos que la primera ronda no tenía:
 
@@ -38,7 +38,7 @@ Las aplica `06_vinculos_psp.py`; se transcriben para que la tabla se pueda audit
 
 ## 3. Resultado
 
-23 vínculos de 15 billeteras: 12 confirmados, 10 probables y 1 indicio; 20 de saldo remunerado y 3 de oferta de inversión. Inicios: 7 por alta en planilla, 7 por convenio, 1 por salto en planilla, 1 por hecho relevante, 6 observados en TyC y 1 de prensa.
+23 vínculos de 15 billeteras: 13 confirmados y 10 probables, ninguno que dependa sólo de prensa; 20 de saldo remunerado y 3 de oferta de inversión. Inicios: 7 por alta en planilla, 7 por convenio, 1 por salto en planilla, 1 por hecho relevante y 7 observados en TyC.
 
 | Billetera | Fondo y clase | Integrado | Desde (tipo) | Hasta | Nivel |
 |---|---|:-:|---|---|---|
@@ -72,24 +72,27 @@ Mercado Fondo arranca el 19-feb-2020 porque ese es el primer día del fondo en l
 
 | Semestre | Fondos | psp_any | no integrados | integrados | estricta | amplia |
 |---|---:|---:|---:|---:|---:|---:|
-| 2020S1 | 34 | 2 | 2 | 0 | 1 | 2 |
+| 2020S1 | 34 | 1 | 1 | 0 | 1 | 1 |
 | 2020S2 | 39 | 2 | 2 | 0 | 1 | 2 |
 | 2021S1 | 41 | 2 | 2 | 0 | 1 | 2 |
 | 2021S2 | 46 | 2 | 2 | 0 | 1 | 2 |
 | 2022S1 | 47 | 3 | 2 | 1 | 2 | 3 |
 | 2022S2 | 50 | 5 | 4 | 1 | 3 | 6 |
-| 2023S1 | 54 | 6 | 5 | 1 | 4 | 7 |
-| 2023S2 | 54 | 7 | 6 | 1 | 4 | 8 |
-| 2024S1 | 59 | 8 | 6 | 2 | 5 | 9 |
+| 2023S1 | 54 | 5 | 4 | 1 | 4 | 6 |
+| 2023S2 | 54 | 6 | 5 | 1 | 4 | 7 |
+| 2024S1 | 59 | 7 | 5 | 2 | 5 | 8 |
 | 2024S2 | 63 | 9 | 7 | 2 | 6 | 10 |
 | 2025S1 | 66 | 9 | 6 | 4 | 7 | 10 |
 | 2025S2 | 68 | 9 | 5 | 4 | 8 | 11 |
 | 2026S1 | 62 | 11 | 8 | 3 | 8 | 12 |
 | 2026S2 | 65 | 11 | 7 | 4 | 8 | 12 |
 
-Durante 2022 hay cinco fondos tratados con saldo remunerado (Mercado Fondo, SBS Ahorro Pesos por Ualá vía prensa, Ualintec, Delta Pesos desde diciembre y Adcap Ahorro Pesos por Lemon desde el cuarto trimestre), tres con inicio estricto; MAF Money Market por Reba (octubre de 2022) queda como oferta de inversión. Antes de agosto de 2023 son seis, al sumarse la clase D de Consultatio Zero en enero de 2023. El salto grande sigue siendo posterior a 2023.
+Durante 2022 hay cinco fondos tratados con saldo remunerado (Mercado Fondo, SBS Ahorro Pesos por Ualá hasta octubre, Ualintec, Delta Pesos desde diciembre y Adcap Ahorro Pesos por Lemon desde el cuarto trimestre), tres con inicio estricto; MAF Money Market por Reba (octubre de 2022) queda como oferta de inversión. Antes de agosto de 2023 son seis, al sumarse la clase D de Consultatio Zero en enero de 2023 y salir SBS. En el primer semestre de 2020 el único tratado es Mercado Fondo: Ualá con SBS recién se observa en diciembre de 2020, aunque la prensa lo fecha en noviembre de 2019 (ver sección 4). El salto grande sigue siendo posterior a 2023.
 
 ## 4. Hallazgos de la segunda ronda
+
+**Ualá con SBS Ahorro Pesos pasa de indicio a confirmado, y termina en octubre de 2022, no en febrero.** Las capturas de la página renderizada de Ualá no traían texto, pero el sitio viejo cargaba cada sección desde `assets/html/pages/*.html` y el sitio Next.js de 2022 lleva el texto embebido en los chunks de `_next/static/chunks/pages/`. Con eso aparecen: la sección Inversiones del 11-dic-2020 ("con tu plata suscribís cuotapartes del fondo SBS Ahorro Pesos FCI, administrado por SBS Asset Management"); el TyC de inversiones capturado el 23-ene-2022, que es el documento fuerte: el cliente instruye "invertir todo o parte de su saldo disponible en su cuenta Ualá" en el fondo, SBS Trading S.A. actúa como ACDI integral y Alau Tecnología gestiona los pagos; y la FAQ de /inversiones que sigue nombrando SBS el 20-abr-2022, dos meses después del alta de Ualintec Ahorro Pesos. La fuente CNV es el convenio de SBS Trading con SBS Asset Management (familia de fondos, renovación automática desde 2016, AIF B5E36C9D), que no nombra a Ualá, con el mismo criterio que se usó para Delta y Personal Pay. El fin es observado: la FAQ del 30-ago-2022 ya habla de "un fondo común de inversión administrado por una Sociedad Gerente" sin nombrarlo, el PDF del TyC que nombra SBS se captura por última vez el 3-oct-2022, y la planilla muestra la mudanza: la clase A de SBS Ahorro Pesos baja de $4.300 a $1.600 millones entre fines de agosto y fines de diciembre de 2022 mientras la clase A de Ualintec sube de $400 a $6.000 millones. Dos consecuencias. Primera, Ualintec Ahorro Pesos tiene alta en planilla el 17-feb-2022 pero recibe el saldo de Ualá recién desde septiembre de 2022; la fecha de convenio es el inicio documental y no el operativo. Segunda, la plata de Ualá en SBS estuvo en la clase A, no en una clase PSP: el reglamento de 2020 crea la clase X para PSP y nunca tuvo PN, y la clase A (3 a 4 mil millones, 1,3 millones de cuentas según la prensa de diciembre de 2021) es la que cae cuando Ualá se va. No se asigna la clase en la tabla porque ningún documento la nombra; queda como inferencia en las notas. El inicio queda en la primera captura (11-dic-2020) por la regla de datación; la prensa fecha el lanzamiento en beta a principios de octubre de 2019 y abierto en noviembre (Endeavor, 27-nov-2019: 52 mil cuentas y $32 millones), así que el vínculo ya existía en toda la ventana de la planilla.
+
 
 **Lemon usaba Adcap Ahorro Pesos desde octubre de 2022.** El anexo de términos y condiciones "money market" de Digifin, fechado el 13 de octubre de 2022 y capturado el 6 de diciembre de 2022, dice que las inversiones se hacen en el FCI Adcap Ahorro Pesos Fondo de Dinero a través de Adcap Securities Argentina S.A. Es el primer vínculo no integrado documentado antes de 2023 que no es Mercado Pago, y no estaba en la primera ronda. El contrato de adhesión de agosto de 2024 ya nombra la clase P de Fima Premium, con cuenta cuotapartista en Banco Coinag; el paso de un fondo al otro no se ve en la planilla de Adcap (la clase PSP H casi no tiene plata y la A es chica), así que el float de Lemon en 2022 y 2023 era pequeño o entró por una clase genérica.
 
@@ -116,7 +119,7 @@ Durante 2022 hay cinco fondos tratados con saldo remunerado (Mercado Fondo, SBS 
 
 ## 5. Inconsistencias (no resueltas)
 
-1. **SBS Ahorro Pesos.** El reglamento de 2020 (res. 20640, 19-feb-2020) crea una clase X para PSP. La planilla no tiene clase X: tiene A, B, C y D, con C y D desde el 9-nov-2021. No sé en qué clase están Claro Pay ni, antes, Ualá.
+1. **SBS Ahorro Pesos.** El reglamento de 2020 (res. 20640, 19-feb-2020) crea una clase X para PSP. La planilla no tiene clase X: tiene A, B, C y D, con C y D desde el 9-nov-2021. Ualá estuvo en la clase A (inferencia por la planilla, ver sección 4); no sé en qué clase está Claro Pay.
 2. **Allaria Ahorro E.** Aprobada el 3-ene-2024, sin PN hasta el 14-jul-2025. Entre septiembre de 2023 y julio de 2025 Prex habría estado en la clase A, que no es exclusiva de PSP.
 3. **Delta Pesos X.** Aprobada el 30-jun-2022 (DI-2022-32), alta en planilla el 22-dic-2022 con PN casi nulo; despega en febrero y marzo de 2023.
 4. **Consultatio Zero D.** PN desde el 20-ene-2023, sin billetera identificada hasta 2025, y oscilaciones de $1.500 a $95.000 millones dentro de un mismo mes en 2026.
@@ -132,7 +135,7 @@ Durante 2022 hay cinco fondos tratados con saldo remunerado (Mercado Fondo, SBS 
 - Reba (28-oct-2022, MAF Money Market y Transatlántica): el convenio existe, pero no hay TyC que diga que el saldo de la app se invierte en el fondo. Puede ser sólo oferta de inversión. Igual con Fiwind y Toronto Trust Ahorro, y con Cocos y los fondos de terceros.
 - Prex en la clase A de Allaria Ahorro entre 2023 y 2025: la clase no es exclusiva de PSP y el inicio es observado; el flujo de la clase A en ese período mezcla a Prex con otros minoristas.
 - Qué billetera hay detrás de Alynk, Don Capital, Truegrit, Les Cinq, Greenfield, Cruzando Fronteras, Incapital, Quilmes Bursátil, Wise Capital Securities y LS Capital.
-- Ualá con SBS (2019 a 2021): sólo prensa; ningún ACDI de Ualá existía y no hay convenio que lo documente. Las capturas de uala.com.ar/inversiones de 2020 a 2024 no traen texto (página renderizada con JavaScript).
+- Ualá con SBS: el fin (3-oct-2022) es la última captura que nombra el fondo, no un documento que diga que terminó; no hay captura de Ualá que nombre a Ualintec Ahorro Pesos como destino del saldo (el TyC FCI Ualintec no está archivado). La migración se ve en la planilla entre septiembre y diciembre de 2022. El inicio (11-dic-2020) es la primera captura con texto; la prensa lo lleva a noviembre de 2019.
 - Lemon en Adcap Ahorro Pesos (oct-2022 a 2024): una sola captura del TyC y sin rastro en la planilla; el fin (11-nov-2024) es la primera captura que nombra Fima Premium, aunque la clase P recibe plata desde el 15-jul-2024.
 - Naranja X: falta una segunda fuente de la billetera; su TyC no nombra FCI.
 - 80 adjuntos de reglamentos son escaneos sin texto; pueden esconder clases PSP anteriores a 2022 (Pellegrini Renta Pesos C de 2021, por ejemplo, sólo aparece en documentos de 2024 en adelante).
@@ -151,5 +154,6 @@ Durante 2022 hay cinco fondos tratados con saldo remunerado (Mercado Fondo, SBS 
 | `Code/build/FondosCNV/cnv_browser_scraper.js` | funciones de navegador con las que se armaron los índices |
 | `Data/raw/FondosCNV/vinculos_psp/` (fuera de git) | registro de agentes, presentaciones, formularios AIF, texto de reglamentos y hechos relevantes, eventos de la planilla |
 | `Data/raw/FondosCNV/documentos/<lfc>/` (fuera de git) | 542 adjuntos de reglamentos desde 2019 |
+| `Data/raw/FondosCNV/documentos/uala/` (fuera de git) | texto del TyC de inversiones de Ualá con SBS (captura del 23-ene-2022) |
 
 `psp_fci_map.csv` queda como estaba hasta revisar esta tabla; la propuesta de reemplazo es la misma de la primera ronda: una vista derivada de `psp_fci_vinculos.csv` con las columnas de depositaria y entidad BCRA, y una tabla aparte de "tecnología de remuneración" para las billeteras que pagan contra balance propio.

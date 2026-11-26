@@ -114,10 +114,36 @@ add(*UA, "Ualintec Ahorro Pesos", 1202, 84094, "A", 3713, "2025-11-19", "hecho_r
 add("Ualá", "Alau Tecnología S.A.U.", "", "SBS Ahorro Pesos", 577, 63522, "", None, "2019-10-02", "prensa", "inicio",
     "iProUP: Uala lanzo en beta un fondo comun de inversion administrado por SBS",
     "https://www.iproup.com/finanzas/7883-fintech-tarjeta-de-credito-tarjeta-de-debito-Uala-lanzo-su-fondo-de-inversion-cuanto-ganas-con-la-app", "",
-    "Solo prensa. No hay convenio de un ACDI de Uala con SBS en la CNV (Uala Inversiones se registra en 2022). Wayback de uala.com.ar/inversiones 2020-2022 no nombra el fondo en el texto recuperado.")
+    "Lanzamiento en beta a principios de octubre de 2019 y abierto en noviembre (Endeavor 27-nov-2019: 52 mil cuentas y $32 millones invertidos). No hay ACDI de Uala hasta 2022: colocaba SBS Trading. Las capturas del sitio que nombran el fondo empiezan el 11-dic-2020 (ver filas siguientes).")
 add("Ualá", "Alau Tecnología S.A.U.", "", "SBS Ahorro Pesos", 577, 63522, "", None, "2021-12-07", "prensa", "vigente",
     "El Economista, 7-dic-2021: el fondo de Uala es administrado por SBS", "", "",
-    "Cronista 11-may-2021 en el mismo sentido. El reemplazo por Ualintec en feb-2022 se infiere por fechas.")
+    "Cronista 11-may-2021 en el mismo sentido (un millon de cuentas de inversion). Cronista 7-dic-2021: 1,3 millones de cuentas.")
+# Busqueda a fondo del 26-nov-2026: el sitio viejo de Uala cargaba cada seccion
+# desde assets/html/pages/*.html, y el sitio Next.js de 2022 trae el texto en
+# los chunks de _next/static/chunks/pages/. Ahi esta lo que la captura de la
+# pagina renderizada no mostraba.
+UA_WB = "https://web.archive.org/web/"
+add("Ualá", "Alau Tecnología S.A.U.", "", "SBS Ahorro Pesos", 577, 63522, "", None, "2020-12-11", "tyc_wayback", "vigente",
+    "Donde se invierte tu plata? Cuando invertis a traves de Uala, con tu plata suscribis cuotapartes del fondo SBS Ahorro Pesos FCI, administrado por SBS Asset Management",
+    UA_WB + "20201211002702id_/https://www.uala.com.ar/assets/html/pages/investment.html", "",
+    "Seccion Inversiones del sitio de Uala (fragmento HTML que cargaba la SPA). Unica captura de ese archivo.")
+add("Ualá", "Alau Tecnología S.A.U.", "", "SBS Ahorro Pesos", 577, 63522, "", None, "2022-01-23", "tyc_wayback", "vigente",
+    "estara instruyendo invertir todo o parte de su saldo disponible en su cuenta Uala en cuotapartes del Fondo Comun de Inversion SBS Ahorro Pesos FCI",
+    UA_WB + "20220123id_/https://www.uala.com.ar/assets/legales/T%C3%A9rminos%20y%20Condiciones%20Inversiones%20(2).pdf",
+    "Data/raw/FondosCNV/documentos/uala/tyc_inversiones_sbs_2022-01-23.txt",
+    "TyC de inversiones de Uala (4 paginas, sin fecha en el texto). SBS Trading S.A. actua como ACDI integral; el cliente tiene cuenta en SBS Trading solo para suscribir y rescatar. Alau gestiona los pagos. No nombra clase. El mismo PDF se captura el 7-ago-2022 (inversiones_TyC.pdf) y el 3-oct-2022 (TyC FCI SBS.pdf).")
+add("Ualá", "Alau Tecnología S.A.U.", "", "SBS Ahorro Pesos", 577, 63522, "", None, "2022-04-20", "tyc_wayback", "vigente",
+    "con tu plata suscribis cuotapartes del fondo SBS Ahorro Pesos FCI, administrado por SBS Asset Management S.A.S.G.F.C.I.",
+    UA_WB + "20220420215158id_/https://www.uala.com.ar/_next/static/chunks/pages/inversiones-ed07dc735f0fbb18aaa7.js", "",
+    "FAQ de /inversiones embebida en el chunk de Next.js; igual en las capturas del 11-feb-2022 y 23-feb-2022. Dos meses despues del alta de Ualintec Ahorro Pesos el saldo de Uala seguia yendo a SBS.")
+add("Ualá", "Alau Tecnología S.A.U.", "", "SBS Ahorro Pesos", 577, 63522, "", None, "2022-10-03", "tyc_wayback", "fin",
+    "ultima captura del TyC que nombra SBS Ahorro Pesos (TyC FCI SBS.pdf); la FAQ de /inversiones del 30-ago-2022 ya solo dice 'un fondo comun de inversion administrado por una Sociedad Gerente'",
+    UA_WB + "20221003id_/https://www.uala.com.ar/assets/legales/TyC%20FCI%20SBS.pdf", "",
+    "Fin observado, no documentado: no hay captura que nombre a Ualintec como destino del saldo. La planilla muestra la migracion: la clase A de SBS Ahorro Pesos cae de $4.300 a $1.600 millones entre fines de agosto y fines de diciembre de 2022 y la clase A de Ualintec Ahorro Pesos sube de $400 a $6.000 millones en el mismo lapso. La pagina /terminos-y-condiciones-sbs todavia existe el 1-dic-2022.")
+add("Ualá", "Alau Tecnología S.A.U.", "", "SBS Ahorro Pesos", 577, 63522, "", None, "2016-08-11", "convenio", "vigente",
+    "SBS Trading S.A. (ACDI integral) renueva automaticamente el convenio de colocacion con SBS Asset Management, familia de fondos (23 FCI, incluido SBS Ahorro Pesos)",
+    AIF + "B5E36C9D-F56A-4005-84A8-9122C4445019", "",
+    "Presentado el 16-ene-2023. Es el ACDI que nombra el TyC de Uala; el convenio no nombra a Uala. Mismo criterio que Delta AM con Personal Pay: fuente CNV que sostiene el canal, no fecha de inicio.")
 
 # ---------------------------------------------------------------------------
 # Personal Pay

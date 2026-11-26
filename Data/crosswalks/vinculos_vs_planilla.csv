@@ -1,24 +1,24 @@
 billetera,fondo,cod_cnv,clase,fecha_inicio,tipo_fecha_inicio,fecha_fin,tipo_fecha_fin,nivel,evidencias,alta_planilla,baja_planilla,dif_inicio_dias,pn_inicio,pn_max,clases_activas,veredicto
-(no identificada),Consultatio Zero,1158,D,2023-01-20,planilla_alta,,,probable,E043,2023-01-20,2026-09-25,0,0.0,201169.7,,alta de planilla coincide con el inicio
-ARQ (DolarApp),MEGAQM Pesos,737,,2026-04-13,observada,,,probable,E059;E057;E058,,,,,,B 94%; A 5%; E 1%,sin clase: no se puede fechar por planilla
-AstroPay,Consultatio Zero,1158,D,2025-05-20,observada,,,probable,E042;E044;E045,2023-01-20,2026-09-25,-851,5255.8,201169.7,,alta de planilla 851 dias antes de la captura: adelantar inicio a planilla_alta
-Claro Pay,SBS Ahorro Pesos,577,,2024-12-10,observada,,,probable,E046;E047,,,,,,D 49%; B 38%; A 7%; C 5%,sin clase: no se puede fechar por planilla
-Cocos,Cocos Ahorro,1438,A,2024-01-15,planilla_alta,,,confirmado,E052;E053,2024-01-15,2026-09-25,0,0.8,23499.9,,alta de planilla coincide con el inicio
-Cresium,MAF Money Market,637,,2026-04-20,observada,,,probable,E055;E056,,,,,,B 95%; A 5%; RAP Ley N° 27.743 0%,sin clase: no se puede fechar por planilla
-Fiwind,Delta Pesos,536,,2025-08-13,convenio,,,confirmado,E023;E024,,,,,,B 60%; X 30%; A 6%; D 4%; M 0%; K Ley Nº 27.743 0%,sin clase: no se puede fechar por planilla
-Fiwind,Max Ahorro Pesos,1288,,2026-07-15,convenio,,,probable,E026,,,,,,,sin clase: no se puede fechar por planilla
-Fiwind,Toronto Trust Ahorro,707,,2025-08-06,convenio,,,probable,E025,,,,,,B 87%; A 11%; C 1%; Ley N° 27.743 0%,sin clase: no se puede fechar por planilla
-Global66,Vinci Compass Liquidez,1156,D,2026-03-27,planilla_alta,,,confirmado,E049;E048,2026-03-27,2026-09-25,0,2.6,5255.1,,alta de planilla coincide con el inicio
-Lemon,Adcap Ahorro Pesos Fondo de Dinero,1106,,2022-12-06,observada,2024-11-11,tyc_wayback,probable,E032;E033,,,,,,B 44%; C 41%; I 13%; A 2%; Ley Nº 27.743 0%; H 0%,sin clase: no se puede fechar por planilla
-Lemon,Fima Premium,445,P,2024-07-15,planilla_alta,2026-06-22,planilla_salto,confirmado,E035;E036;E034;E037;E038,2024-07-15,2026-06-22,0,0.0,28937.6,,alta de planilla coincide con el inicio
-Lemon,Vinci Compass Liquidez,1156,F,2026-06-23,planilla_alta,,,confirmado,E039;E040;E041,2026-06-23,2026-09-25,0,29020.6,52831.1,,alta de planilla coincide con el inicio
+(no identificada),Consultatio Zero,1158,D,2023-01-20,planilla_alta,,,probable,E048,2023-01-20,2026-09-25,0,0.0,201169.7,,alta de planilla coincide con el inicio
+ARQ (DolarApp),MEGAQM Pesos,737,,2026-04-13,observada,,,probable,E064;E062;E063,,,,,,B 94%; A 5%; E 1%,sin clase: no se puede fechar por planilla
+AstroPay,Consultatio Zero,1158,D,2025-05-20,observada,,,probable,E047;E049;E050,2023-01-20,2026-09-25,-851,5255.8,201169.7,,alta de planilla 851 dias antes de la captura: adelantar inicio a planilla_alta
+Claro Pay,SBS Ahorro Pesos,577,,2024-12-10,observada,,,probable,E051;E052,,,,,,D 49%; B 38%; A 7%; C 5%,sin clase: no se puede fechar por planilla
+Cocos,Cocos Ahorro,1438,A,2024-01-15,planilla_alta,,,confirmado,E057;E058,2024-01-15,2026-09-25,0,0.8,23499.9,,alta de planilla coincide con el inicio
+Cresium,MAF Money Market,637,,2026-04-20,observada,,,probable,E060;E061,,,,,,B 95%; A 5%; RAP Ley N° 27.743 0%,sin clase: no se puede fechar por planilla
+Fiwind,Delta Pesos,536,,2025-08-13,convenio,,,confirmado,E028;E029,,,,,,B 60%; X 30%; A 6%; D 4%; M 0%; K Ley Nº 27.743 0%,sin clase: no se puede fechar por planilla
+Fiwind,Max Ahorro Pesos,1288,,2026-07-15,convenio,,,probable,E031,,,,,,,sin clase: no se puede fechar por planilla
+Fiwind,Toronto Trust Ahorro,707,,2025-08-06,convenio,,,probable,E030,,,,,,B 87%; A 11%; C 1%; Ley N° 27.743 0%,sin clase: no se puede fechar por planilla
+Global66,Vinci Compass Liquidez,1156,D,2026-03-27,planilla_alta,,,confirmado,E054;E053,2026-03-27,2026-09-25,0,2.6,5255.1,,alta de planilla coincide con el inicio
+Lemon,Adcap Ahorro Pesos Fondo de Dinero,1106,,2022-12-06,observada,2024-11-11,tyc_wayback,probable,E037;E038,,,,,,B 44%; C 41%; I 13%; A 2%; Ley Nº 27.743 0%; H 0%,sin clase: no se puede fechar por planilla
+Lemon,Fima Premium,445,P,2024-07-15,planilla_alta,2026-06-22,planilla_salto,confirmado,E040;E041;E039;E042;E043,2024-07-15,2026-06-22,0,0.0,28937.6,,alta de planilla coincide con el inicio
+Lemon,Vinci Compass Liquidez,1156,F,2026-06-23,planilla_alta,,,confirmado,E044;E045;E046,2026-06-23,2026-09-25,0,29020.6,52831.1,,alta de planilla coincide con el inicio
 Mercado Pago,Mercado Fondo,956,A,2020-02-19,planilla_alta,2025-05-30,hecho_relevante,confirmado,E002;E003;E005;E004;E006,2020-02-19,2026-09-25,0,7270.2,9408086.2,,alta de planilla coincide con el inicio; el tramo siguiente continua el vinculo: la baja se juzga en el ultimo tramo
 Mercado Pago,Mercado Fondo,956,A,2025-06-01,hecho_relevante,,,confirmado,E002;E003;E005;E004;E006,2020-02-19,2026-09-25,-1929,4577621.9,9408086.2,,tramo que continua uno anterior: el alta se juzga en el primer tramo
 Mercado Pago,Mercado Fondo Ahorro,1650,A,2025-03-11,convenio,2025-08-05,planilla_salto,confirmado,E009;E007;E010;E011;E008,2025-03-13,2025-08-05,2,13.6,186.6,,la clase recibe dinero 2 dias despues del convenio
-Naranja X,Fima Premium,445,N,2026-08-05,planilla_alta,,,confirmado,E050;E051,2026-08-05,2026-09-25,0,57.4,177120.7,,alta de planilla coincide con el inicio
-Personal Pay,Delta Pesos,536,X,2022-12-15,convenio,,,confirmado,E018;E019;E020;E021;E022,2022-12-22,2026-09-25,7,0.3,440785.6,,la clase recibe dinero 7 dias despues del convenio
-Prex,Allaria Ahorro,584,A,2023-07-27,observada,2025-07-11,planilla_salto,probable,E027;E028,2020-01-02,2026-09-25,-1302,4507.9,141820.9,,"clase con PN desde la primera planilla (ene-2020): alta censurada; la clase ya tenia dinero 1302 dias antes del inicio fijado; la clase sigue con PN hasta 2026-09-25, despues del fin fijado"
-Prex,Allaria Ahorro,584,E,2025-07-14,planilla_salto,,,confirmado,E029;E030;E031,2025-07-14,2026-09-25,0,57184.6,168884.0,,alta de planilla coincide con el inicio
-Reba,MAF Money Market,637,,2022-10-28,convenio,,,probable,E054,,,,,,B 97%; A 3%; RAP Ley N° 27.743 0%,sin clase: no se puede fechar por planilla
-Ualá,SBS Ahorro Pesos,577,,2019-10-02,prensa,,,indicio,E016;E017,,,,,,B 58%; D 35%; A 10%; C 7%,sin clase: no se puede fechar por planilla
+Naranja X,Fima Premium,445,N,2026-08-05,planilla_alta,,,confirmado,E055;E056,2026-08-05,2026-09-25,0,57.4,177120.7,,alta de planilla coincide con el inicio
+Personal Pay,Delta Pesos,536,X,2022-12-15,convenio,,,confirmado,E023;E024;E025;E026;E027,2022-12-22,2026-09-25,7,0.3,440785.6,,la clase recibe dinero 7 dias despues del convenio
+Prex,Allaria Ahorro,584,A,2023-07-27,observada,2025-07-11,planilla_salto,probable,E032;E033,2020-01-02,2026-09-25,-1302,4507.9,141820.9,,"clase con PN desde la primera planilla (ene-2020): alta censurada; la clase ya tenia dinero 1302 dias antes del inicio fijado; la clase sigue con PN hasta 2026-09-25, despues del fin fijado"
+Prex,Allaria Ahorro,584,E,2025-07-14,planilla_salto,,,confirmado,E034;E035;E036,2025-07-14,2026-09-25,0,57184.6,168884.0,,alta de planilla coincide con el inicio
+Reba,MAF Money Market,637,,2022-10-28,convenio,,,probable,E059,,,,,,B 97%; A 3%; RAP Ley N° 27.743 0%,sin clase: no se puede fechar por planilla
+Ualá,SBS Ahorro Pesos,577,,2020-12-11,observada,2022-10-03,tyc_wayback,confirmado,E022;E016;E018;E017;E019;E020;E021,,,,,,B 72%; A 19%; C 10%; D 8%,sin clase: no se puede fechar por planilla
 Ualá,Ualintec Ahorro Pesos,1202,A,2022-02-17,convenio,,,confirmado,E012;E013;E014;E015,2022-02-17,2026-09-25,0,0.0,175517.0,,alta de planilla coincide con el inicio
