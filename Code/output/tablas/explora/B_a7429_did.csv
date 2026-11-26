@@ -1,0 +1,17 @@
+outcome,muestra,beta_did,p_permutacion,n_fondos,n_perm
+lpn,todos,0.2,0.062,41,500
+lpn,sin adoptantes 2022,0.2,0.054,41,500
+flujo_rel,todos,-2.874,0.546,41,500
+flujo_rel,sin adoptantes 2022,-2.874,0.56,41,500
+tna_bruta,todos,0.7,0.456,41,500
+tna_bruta,sin adoptantes 2022,0.7,0.396,41,500
+fee_medio,todos,0.009,0.926,41,500
+fee_medio,sin adoptantes 2022,0.009,0.96,41,500
+pct_disponibilidades,todos,0.757,0.882,40,500
+pct_disponibilidades,sin adoptantes 2022,0.757,0.854,40,500
+pct_plazo_fijo,todos,-3.081,0.528,39,500
+pct_plazo_fijo,sin adoptantes 2022,-3.081,0.538,39,500
+pct_caucion,todos,0.656,0.756,34,500
+pct_caucion,sin adoptantes 2022,0.656,0.762,34,500
+n_bancos_pf,todos,2.221,0.032,39,500
+n_bancos_pf,sin adoptantes 2022,2.221,0.048,39,500
