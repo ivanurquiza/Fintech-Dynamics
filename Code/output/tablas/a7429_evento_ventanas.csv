@@ -1,0 +1,21 @@
+nivel,outcome,semanas,beta,se,p,n_unidades
+clase,log cuotapartes x 100,4,6.94,2.55,0.007,54
+clase,log cuotapartes x 100,8,14.86,3.31,0.0,54
+clase,log cuotapartes x 100,12,17.07,4.73,0.0,54
+clase,log cuotapartes x 100,26,14.5,7.44,0.051,54
+clase,log PN x 100,4,6.88,2.55,0.007,54
+clase,log PN x 100,8,14.75,3.31,0.0,54
+clase,log PN x 100,12,16.9,4.73,0.0,54
+clase,log PN x 100,26,14.12,7.43,0.057,54
+fondo,log PN x 100,4,-1.01,7.78,0.897,34
+fondo,log PN x 100,8,4.98,10.07,0.621,34
+fondo,log PN x 100,12,7.47,11.66,0.522,34
+fondo,log PN x 100,26,7.8,12.58,0.535,34
+fondo,"disponibilidades, % cartera",4,-0.86,0.72,0.233,34
+fondo,"disponibilidades, % cartera",8,-2.76,2.13,0.195,34
+fondo,"disponibilidades, % cartera",12,-1.52,2.59,0.559,34
+fondo,"disponibilidades, % cartera",26,1.11,3.07,0.719,34
+fondo,"honorarios, %",4,0.02,0.02,0.355,34
+fondo,"honorarios, %",8,0.01,0.03,0.644,34
+fondo,"honorarios, %",12,-0.01,0.02,0.703,34
+fondo,"honorarios, %",26,-0.02,0.02,0.377,34
