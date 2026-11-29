@@ -169,12 +169,14 @@ normas = pd.DataFrame({
 # ---------------------------------------------------------------------------
 # diccionario
 # ---------------------------------------------------------------------------
+AGREG = ("La planilla de la CNV es diaria. Aca esta agregada por semana, cierre viernes: patrimonio, cuotapartes y valor de cuotaparte del ultimo dia, "
+         "flujo sumado, TNA y honorarios promediados. La base diaria esta disponible aparte.")
 tabs = [
-    ("fondo_semana", "Una fila por fondo y semana (cierre viernes), agregada desde la planilla diaria. 82 money markets en pesos, enero de 2020 a septiembre de 2026.", f"{FUENTE_PLANILLA} y {FUENTE_CARTERA}"),
-    ("clase_semana", "Una fila por clase de cuotapartes, fondo y semana, agregada desde la planilla diaria. Una clase es el mismo fondo con distinta comision y distinto tipo de cliente.", FUENTE_PLANILLA),
-    ("vinculos", "Una fila por relacion entre una billetera y un fondo (y clase, si se conoce), con fecha de inicio y de fin.", f"{FUENTE_AIF} y {FUENTE_TYC}"),
-    ("evidencias", "Una fila por documento que sostiene un vinculo, con la cita textual y la URL.", f"{FUENTE_AIF} y {FUENTE_TYC}"),
-    ("normas", "Cronologia de las comunicaciones del BCRA sobre pagos, billeteras y encajes.", "Comunicaciones del BCRA"),
+    ("fondo_semana", "Una fila por fondo y semana. 82 money markets en pesos, enero de 2020 a septiembre de 2026. La cartera es la que publica la CNV cada semana.", AGREG, f"{FUENTE_PLANILLA} y {FUENTE_CARTERA}"),
+    ("clase_semana", "Una fila por clase de cuotapartes, fondo y semana. Una clase es el mismo fondo con distinta comision y distinto tipo de cliente.", AGREG, FUENTE_PLANILLA),
+    ("vinculos", "Una fila por relacion entre una billetera y un fondo (y clase, si se conoce), con fecha de inicio y de fin.", "Sin frecuencia: una fila por vinculo", f"{FUENTE_AIF} y {FUENTE_TYC}"),
+    ("evidencias", "Una fila por documento que sostiene un vinculo, con la cita textual y la URL.", "Sin frecuencia: una fila por documento", f"{FUENTE_AIF} y {FUENTE_TYC}"),
+    ("normas", "Cronologia de las comunicaciones del BCRA sobre pagos, billeteras y encajes.", "Sin frecuencia: una fila por norma", "Comunicaciones del BCRA"),
 ]
 D = []
 def var(tab, nombre, que_mide, unidad, fuente):
@@ -182,7 +184,7 @@ def var(tab, nombre, que_mide, unidad, fuente):
 
 for tab in ["fondo_semana", "clase_semana"]:
     var(tab, "fecha_semana", "Viernes de cierre de la semana", "fecha", FUENTE_PLANILLA)
-    var(tab, "codigo_cnv", "Numero del fondo en el registro de la CNV", "entero", FUENTE_PLANILLA)
+    var(tab, "codigo_cnv", "Numero del fondo en el registro de la CNV", "numero entero", FUENTE_PLANILLA)
     var(tab, "fondo", "Nombre del fondo", "texto", FUENTE_PLANILLA)
     if tab == "clase_semana":
         var(tab, "clase", "Letra de la clase de cuotapartes; (unica) si el fondo tiene una sola", "texto", FUENTE_PLANILLA)
@@ -191,7 +193,7 @@ for tab in ["fondo_semana", "clase_semana"]:
         var(tab, "sociedad_depositaria", "Banco que custodia los activos del fondo", "texto", FUENTE_PLANILLA)
     var(tab, "patrimonio_pesos", "Patrimonio neto al cierre de la semana", "pesos", FUENTE_PLANILLA)
     if tab == "clase_semana":
-        var(tab, "cuotapartes_cantidad", "Cantidad de cuotapartes en circulacion al cierre. Si sube entro plata, si baja salio", "cuotapartes", FUENTE_PLANILLA)
+        var(tab, "cuotapartes_cantidad", "Cantidad de cuotapartes en circulacion al cierre. Si sube entro plata, si baja salio", "numero (cuotapartes)", FUENTE_PLANILLA)
         var(tab, "valor_cuotaparte_pesos", "Precio de una cuotaparte al cierre. Su variacion es el rendimiento neto", "pesos", FUENTE_PLANILLA)
         var(tab, "rendimiento_neto_semanal_pct", "Variacion del valor de cuotaparte contra la semana anterior", "%", "calculado")
     var(tab, "flujo_neto_pesos", "Plata que entro menos plata que salio en la semana: cambio en la cantidad de cuotapartes por el valor de cuotaparte del dia, sumado por dia", "pesos", "calculado")
@@ -199,47 +201,47 @@ for tab in ["fondo_semana", "clase_semana"]:
     var(tab, "tna_bruta_pct", "Rendimiento anualizado antes de honorarios, promedio de los dias de la semana", "% anual", "calculado")
     var(tab, "honorarios_pct_anual", "Honorarios de gerente y depositaria mas gastos" + (", ponderados por patrimonio de cada clase" if tab == "fondo_semana" else ""), "% anual", FUENTE_PLANILLA)
     if tab == "fondo_semana":
-        var(tab, "dias_habiles_en_la_semana", "Cantidad de planillas en la semana", "entero", FUENTE_PLANILLA)
+        var(tab, "dias_habiles_en_la_semana", "Cantidad de planillas en la semana", "numero entero", FUENTE_PLANILLA)
         for nombre, que in [("cartera_disponibilidades_pct", "Cuentas a la vista en bancos (cuenta remunerada)"), ("cartera_plazo_fijo_pct", "Plazos fijos"),
                             ("cartera_plazo_fijo_uva_pct", "Plazos fijos UVA"), ("cartera_caucion_pct", "Cauciones"), ("cartera_titulos_pct", "Titulos publicos y privados"),
                             ("cartera_otros_fci_pct", "Cuotapartes de otros fondos"), ("cartera_otros_activos_pct", "Otros activos"), ("cartera_pasivos_pct", "Pasivos del fondo")]:
             var(tab, nombre, que + ", como porcentaje de la cartera", "% de la cartera", FUENTE_CARTERA)
-        var(tab, "bancos_con_plazo_fijo", "Cantidad de bancos distintos donde el fondo tiene plazo fijo", "entero", FUENTE_CARTERA)
+        var(tab, "bancos_con_plazo_fijo", "Cantidad de bancos distintos donde el fondo tiene plazo fijo", "numero entero", FUENTE_CARTERA)
         var(tab, "fecha_cartera", "Fecha de la cartera usada para esa semana", "fecha", FUENTE_CARTERA)
         var(tab, "billetera_vigente", "1 si esa semana el fondo tiene al menos una billetera que invierte ahi el saldo de sus usuarios (segun la tab vinculos)", "0 o 1", "tab vinculos")
         var(tab, "billetera_vigente_fecha_estricta", "Igual, pero contando solo vinculos cuya fecha de inicio viene de un convenio, un hecho relevante o la planilla (no de terminos y condiciones)", "0 o 1", "tab vinculos")
         var(tab, "billetera_integrada", "1 si alguna billetera vigente pertenece al mismo grupo que la sociedad gerente", "0 o 1", "tab vinculos")
         var(tab, "billetera_no_integrada", "1 si alguna billetera vigente es de otro grupo que la sociedad gerente", "0 o 1", "tab vinculos")
-        var(tab, "cantidad_billeteras", "Cantidad de vinculos vigentes esa semana", "entero", "tab vinculos")
+        var(tab, "cantidad_billeteras", "Cantidad de vinculos vigentes esa semana", "numero entero", "tab vinculos")
     else:
         var(tab, "billetera_en_la_clase", "1 si esa semana hay una billetera que usa esa clase en particular", "0 o 1", "tab vinculos")
     var(tab, "billeteras", "Nombres de las billeteras vigentes, separados por coma", "texto", "tab vinculos")
 
 t = "vinculos"
 for nombre, que, uni in [("billetera", "Nombre comercial de la billetera", "texto"), ("billetera_razon_social", "Razon social", "texto"), ("billetera_cuit", "CUIT", "texto"),
-                         ("fondo", "Fondo donde invierte el saldo", "texto"), ("codigo_cnv", "Numero del fondo en la CNV", "entero"), ("codigo_ficha_cnv", "Numero de la ficha del fondo en el sitio de la CNV", "entero"),
-                         ("clase", "Clase de cuotapartes donde esta la billetera; vacio si no se conoce", "texto"), ("codigo_cafci", "Codigo del fondo en CAFCI", "entero"),
+                         ("fondo", "Fondo donde invierte el saldo", "texto"), ("codigo_cnv", "Numero del fondo en la CNV", "numero entero"), ("codigo_ficha_cnv", "Numero de la ficha del fondo en el sitio de la CNV", "numero entero"),
+                         ("clase", "Clase de cuotapartes donde esta la billetera; vacio si no se conoce", "texto"), ("codigo_cafci", "Codigo del fondo en CAFCI", "numero entero"),
                          ("sociedad_gerente", "Gerente del fondo durante el vinculo", "texto"), ("grupo_economico_gerente", "Grupo al que pertenece la gerente", "texto"),
                          ("billetera_y_gerente_mismo_grupo", "1 si la billetera y la gerente son del mismo grupo", "0 o 1"),
                          ("fecha_inicio", "Primera fecha con prueba de que el vinculo existe", "fecha"),
-                         ("fuente_fecha_inicio", "De donde sale la fecha de inicio: convenio, planilla_alta, planilla_salto, hecho_relevante, observada (primera captura de terminos y condiciones, es una cota) o prensa", "texto"),
-                         ("fecha_fin", "Fecha en que el vinculo termina; vacio si sigue", "fecha"), ("fuente_fecha_fin", "De donde sale la fecha de fin", "texto"),
-                         ("nivel_de_certeza", "confirmado: dos fuentes independientes. probable: una. indicio: solo prensa", "texto"),
-                         ("tipo_de_vinculo", "saldo_remunerado: la billetera invierte el saldo de la cuenta en el fondo. oferta_inversion: solo hay convenio de colocacion", "texto"),
+                         ("fuente_fecha_inicio", "De donde sale la fecha de inicio: convenio, planilla_alta, planilla_salto, hecho_relevante, observada (primera captura de terminos y condiciones, es una cota) o prensa", "categoria"),
+                         ("fecha_fin", "Fecha en que el vinculo termina; vacio si sigue", "fecha"), ("fuente_fecha_fin", "De donde sale la fecha de fin", "categoria"),
+                         ("nivel_de_certeza", "confirmado: dos fuentes independientes. probable: una. indicio: solo prensa", "categoria"),
+                         ("tipo_de_vinculo", "saldo_remunerado: la billetera invierte el saldo de la cuenta en el fondo. oferta_inversion: solo hay convenio de colocacion", "categoria"),
                          ("ids_evidencias", "Ids de la tab evidencias que sostienen el vinculo", "texto"), ("notas", "Aclaraciones", "texto")]:
     var(t, nombre, que, uni, f"{FUENTE_AIF} y {FUENTE_TYC}")
 t = "evidencias"
-for nombre, que in [("id_evidencia", "Identificador"), ("billetera", "Billetera"), ("billetera_razon_social", "Razon social"), ("billetera_cuit", "CUIT"), ("fondo", "Fondo"),
-                    ("codigo_cnv", "Numero del fondo en la CNV"), ("codigo_ficha_cnv", "Numero de la ficha del fondo en la CNV"), ("clase", "Clase, si el documento la nombra"), ("codigo_cafci", "Codigo CAFCI"),
-                    ("fecha_del_documento", "Fecha del documento o de la captura"), ("fecha_de_efecto", "Fecha desde la que rige lo que dice el documento, si difiere"),
-                    ("tipo_de_fuente", "convenio, rescision_convenio, reglamento, hecho_relevante, tyc, tyc_historico, planilla_alta, planilla_salto, prensa"),
-                    ("que_dice", "inicio, vigente, fin o cambio_clase"), ("cita_textual", "Fragmento literal del documento"), ("url", "Donde esta el documento"),
-                    ("archivo_en_el_repo", "Copia local, si la hay"), ("notas", "Aclaraciones")]:
-    var(t, nombre, que, "texto", f"{FUENTE_AIF} y {FUENTE_TYC}")
+for nombre, que, uni in [("id_evidencia", "Identificador", "texto"), ("billetera", "Billetera", "texto"), ("billetera_razon_social", "Razon social", "texto"), ("billetera_cuit", "CUIT", "texto"), ("fondo", "Fondo", "texto"),
+                    ("codigo_cnv", "Numero del fondo en la CNV", "numero entero"), ("codigo_ficha_cnv", "Numero de la ficha del fondo en la CNV", "numero entero"), ("clase", "Clase, si el documento la nombra", "texto"), ("codigo_cafci", "Codigo CAFCI", "numero entero"),
+                    ("fecha_del_documento", "Fecha del documento o de la captura", "fecha"), ("fecha_de_efecto", "Fecha desde la que rige lo que dice el documento, si difiere", "fecha"),
+                    ("tipo_de_fuente", "convenio, rescision_convenio, reglamento, hecho_relevante, tyc, tyc_historico, planilla_alta, planilla_salto, prensa", "categoria"),
+                    ("que_dice", "inicio, vigente, fin o cambio_clase", "categoria"), ("cita_textual", "Fragmento literal del documento", "texto"), ("url", "Donde esta el documento", "texto"),
+                    ("archivo_en_el_repo", "Copia local, si la hay", "texto"), ("notas", "Aclaraciones", "texto")]:
+    var(t, nombre, que, uni, f"{FUENTE_AIF} y {FUENTE_TYC}")
 t = "normas"
-for nombre, que in [("fecha_publicacion", "Fecha de la comunicacion"), ("fecha_vigencia", "Desde cuando rige"), ("comunicacion", "Numero de la comunicacion A"),
-                    ("bloque", "interoperabilidad, psp o encajes"), ("tema", "Tema"), ("que_hace", "Que cambia"), ("alcance", "A quien alcanza")]:
-    var(t, nombre, que, "texto", "Comunicaciones del BCRA")
+for nombre, que, uni in [("fecha_publicacion", "Fecha de la comunicacion", "fecha"), ("fecha_vigencia", "Desde cuando rige", "fecha"), ("comunicacion", "Numero de la comunicacion A", "texto"),
+                    ("bloque", "interoperabilidad, psp o encajes", "categoria"), ("tema", "Tema", "texto"), ("que_hace", "Que cambia", "texto"), ("alcance", "A quien alcanza", "texto")]:
+    var(t, nombre, que, uni, "Comunicaciones del BCRA")
 dic_vars = pd.DataFrame(D)
 
 # ---------------------------------------------------------------------------
@@ -254,31 +256,23 @@ relleno = PatternFill("solid", fgColor="EDEDED")
 ws["A1"] = "Fondos money market y billeteras en Argentina, 2020 a 2026"; ws["A1"].font = titulo
 ws["A2"] = "Datos publicos: planilla diaria y cartera semanal de la CNV, documentos presentados en la CNV, terminos y condiciones historicos de las billeteras y comunicaciones del BCRA."
 ws["A2"].font = normal
-ws["A4"] = "Frecuencia"; ws["A4"].font = titulo
-ws["A5"] = ("La planilla de la CNV es diaria: una fila por clase de cuotapartes y dia habil. En este Excel esta agregada por semana, con cierre el viernes. "
-            "Patrimonio, cantidad de cuotapartes y valor de cuotaparte son los del ultimo dia de la semana. El flujo neto en pesos es la suma de los flujos diarios "
-            "(cambio en la cantidad de cuotapartes de un dia al siguiente, por el valor de cuotaparte de ese dia). El flujo en porcentaje es ese flujo sobre el patrimonio "
-            "del cierre de la semana anterior. El rendimiento neto semanal es el valor de cuotaparte del viernes contra el del viernes anterior. TNA bruta y honorarios son "
-            "el promedio simple de los dias de la semana. La tab fondo_semana suma las clases de cada fondo. La cartera (disponibilidades, plazo fijo, caucion, titulos) "
-            "es la que publica la CNV cada semana y no se agrega. La base diaria esta disponible aparte.")
-ws["A5"].font = normal; ws["A5"].alignment = Alignment(wrap_text=True, vertical="top"); ws.merge_cells("A5:E5"); ws.row_dimensions[5].height = 120
-ws["A7"] = "Tabs"; ws["A7"].font = titulo
-ws.append(["tab", "que contiene", "fuente"])
-for c_ in ws[8]: c_.font = negrita; c_.fill = relleno
-for t_, q_, s_ in tabs:
-    ws.append([t_, q_, s_])
+ws["A4"] = "Tabs"; ws["A4"].font = titulo
+ws.append(["tab", "que contiene", "frecuencia", "fuente"])
+for c_ in ws[5]: c_.font = negrita; c_.fill = relleno
+for t_, q_, fr_, s_ in tabs:
+    ws.append([t_, q_, fr_, s_])
 fila = ws.max_row + 2
 ws.cell(row=fila, column=1, value="Variables").font = titulo
 ws.append(["tab", "variable", "que mide", "unidad", "fuente"])
 for c_ in ws[fila + 1]: c_.font = negrita; c_.fill = relleno
 for r in dic_vars.itertuples(index=False):
     ws.append(list(r))
-for row in ws.iter_rows(min_row=9):
+for row in ws.iter_rows(min_row=6):
     for c_ in row:
         if c_.font != titulo and not c_.font.bold:
             c_.font = normal
         c_.alignment = Alignment(wrap_text=True, vertical="top")
-for col, ancho in zip("ABCDE", [18, 34, 90, 16, 48]):
+for col, ancho in zip("ABCDE", [18, 34, 90, 18, 48]):
     ws.column_dimensions[col].width = ancho
 
 
