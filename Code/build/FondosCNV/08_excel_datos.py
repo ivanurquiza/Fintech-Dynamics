@@ -11,6 +11,7 @@ Tabs:
   vinculos        una fila por vinculo billetera x fondo x clase, con fechas
   evidencias      una fila por documento que sostiene un vinculo, con cita y URL
   normas          cronologia de las comunicaciones del BCRA
+  ipc             IPC nacional mensual del INDEC, para deflactar
 
 Sin formulas: son datos. Encabezados en castellano con la unidad en el nombre.
 
@@ -166,6 +167,12 @@ normas = pd.DataFrame({
     "fecha_publicacion": n.fecha_norma, "fecha_vigencia": n.fecha_vigencia, "comunicacion": n.com_a,
     "bloque": n.bloque, "tema": n.tema, "que_hace": n.que_hace, "alcance": n.alcance})
 
+# ipc
+ipc_raw = pd.read_stata(ROOT / "Data" / "processed" / "ipc.dta")
+ipc = pd.DataFrame({"mes": pd.to_datetime(ipc_raw.ym).dt.date, "ipc_nacional_dic2016_100": ipc_raw.ipc_nacional.round(2)})
+ipc["inflacion_mensual_pct"] = (100 * ipc_raw.ipc_nacional.pct_change()).round(2)
+ipc["inflacion_interanual_pct"] = (100 * ipc_raw.ipc_nacional.pct_change(12)).round(1)
+
 # ---------------------------------------------------------------------------
 # diccionario
 # ---------------------------------------------------------------------------
@@ -176,6 +183,7 @@ tabs = [
     ("vinculos", "Una fila por relacion entre una billetera y un fondo (y clase, si se conoce), con fecha de inicio y de fin.", "Una fila por vinculo", f"{FUENTE_AIF} y {FUENTE_TYC}"),
     ("evidencias", "Una fila por documento que sostiene un vinculo, con la cita textual y la URL.", "Una fila por documento", f"{FUENTE_AIF} y {FUENTE_TYC}"),
     ("normas", "Cronologia de las comunicaciones del BCRA sobre pagos, billeteras y encajes.", "Una fila por norma", "Comunicaciones del BCRA"),
+    ("ipc", "Indice de precios al consumidor nacional, para deflactar. Todos los pesos de los paneles son nominales.", "Mensual", "INDEC"),
 ]
 D = []
 def var(tab, nombre, que_mide, unidad, fuente):
@@ -241,6 +249,11 @@ t = "normas"
 for nombre, que, uni in [("fecha_publicacion", "Fecha de la comunicacion", "fecha"), ("fecha_vigencia", "Desde cuando rige", "fecha"), ("comunicacion", "Numero de la comunicacion A", "texto"),
                     ("bloque", "interoperabilidad, psp o encajes", "categoria"), ("tema", "Tema", "texto"), ("que_hace", "Que cambia", "texto"), ("alcance", "A quien alcanza", "texto")]:
     var(t, nombre, que, uni, "Comunicaciones del BCRA")
+t = "ipc"
+var(t, "mes", "Mes", "fecha", "INDEC")
+var(t, "ipc_nacional_dic2016_100", "Nivel general del IPC nacional, diciembre de 2016 = 100", "indice", "INDEC")
+var(t, "inflacion_mensual_pct", "Variacion del IPC contra el mes anterior", "%", "calculado")
+var(t, "inflacion_interanual_pct", "Variacion del IPC contra el mismo mes del anio anterior", "%", "calculado")
 dic_vars = pd.DataFrame(D)
 
 # ---------------------------------------------------------------------------
@@ -253,7 +266,7 @@ negrita = Font(name=FONT, bold=True, size=10); normal = Font(name=FONT, size=10)
 relleno = PatternFill("solid", fgColor="EDEDED")
 
 ws["A1"] = "Fondos money market y billeteras en Argentina, 2020 a 2026"; ws["A1"].font = titulo
-ws["A2"] = "Datos publicos: planilla diaria y cartera semanal de la CNV, documentos presentados en la CNV, terminos y condiciones historicos de las billeteras y comunicaciones del BCRA."
+ws["A2"] = "Datos publicos: planilla diaria y cartera semanal de la CNV, documentos presentados en la CNV, terminos y condiciones historicos de las billeteras, comunicaciones del BCRA e IPC del INDEC. Los pesos son nominales."
 ws["A2"].font = normal
 ws["A4"] = "Tabs"; ws["A4"].font = titulo
 ws.append(["tab", "que contiene", "frecuencia", "fuente"])
@@ -303,5 +316,6 @@ hoja("vinculos", vinculos, anchos={"fondo": 30, "sociedad_gerente": 40, "notas":
      formatos={"fecha_inicio": fmt_fecha, "fecha_fin": fmt_fecha})
 hoja("evidencias", evidencias, anchos={"fondo": 30, "cita_textual": 80, "url": 60, "notas": 60, "archivo_en_el_repo": 50})
 hoja("normas", normas, anchos={"que_hace": 70, "tema": 28})
+hoja("ipc", ipc, anchos={"ipc_nacional_dic2016_100": 26, "inflacion_mensual_pct": 24, "inflacion_interanual_pct": 26}, formatos={"mes": fmt_fecha})
 wb.save(SALIDA)
 print(f"{SALIDA.relative_to(ROOT)}: fondo_semana {len(fondo_semana)} filas, clase_semana {len(clase_semana)}, vinculos {len(vinculos)}, evidencias {len(evidencias)}, normas {len(normas)}, diccionario {len(dic_vars)} variables")
