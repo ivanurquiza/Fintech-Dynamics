@@ -6,8 +6,8 @@ Data/processed/FondosCNV/fondos_billeteras_datos.xlsx
 
 Tabs:
   diccionario     que es cada tab y que mide cada variable
-  fondo_semana    panel fondo x semana (cierre viernes), con la dummy de billetera
-  clase_semana    panel clase x semana
+  panel_fondo_semana    fondo x semana (cierre viernes), con la dummy de billetera
+  panel_clase_semana    clase x semana
   vinculos        una fila por vinculo billetera x fondo x clase, con fechas
   evidencias      una fila por documento que sostiene un vinculo, con cita y URL
   normas          cronologia de las comunicaciones del BCRA
@@ -171,8 +171,8 @@ normas = pd.DataFrame({
 # ---------------------------------------------------------------------------
 AGREG = "Semanal. El dato viene diario y se agrega a la semana (cierre viernes): patrimonio y cuotapartes del viernes, flujo sumado, TNA y honorarios promediados."
 tabs = [
-    ("fondo_semana", "Una fila por fondo y semana. 82 money markets en pesos, enero de 2020 a septiembre de 2026. La cartera ya viene semanal de la CNV.", AGREG, f"{FUENTE_PLANILLA} y {FUENTE_CARTERA}"),
-    ("clase_semana", "Una fila por clase de cuotapartes, fondo y semana. Una clase es el mismo fondo con distinta comision y distinto tipo de cliente.", AGREG, FUENTE_PLANILLA),
+    ("panel_fondo_semana", "Base de analisis. Una fila por fondo y semana, con todas las variables: planilla (sumando las clases del fondo), cartera y billeteras. 82 money markets en pesos, enero de 2020 a septiembre de 2026.", AGREG, f"{FUENTE_PLANILLA} y {FUENTE_CARTERA}"),
+    ("panel_clase_semana", "Lo mismo, abierto por clase. Una clase de cuotapartes es una parte del mismo fondo con su propia comision, pensada para un tipo de cliente (minoristas, empresas, una billetera). Todas las clases comparten la cartera.", AGREG, FUENTE_PLANILLA),
     ("vinculos", "Una fila por relacion entre una billetera y un fondo (y clase, si se conoce), con fecha de inicio y de fin.", "Una fila por vinculo", f"{FUENTE_AIF} y {FUENTE_TYC}"),
     ("evidencias", "Una fila por documento que sostiene un vinculo, con la cita textual y la URL.", "Una fila por documento", f"{FUENTE_AIF} y {FUENTE_TYC}"),
     ("normas", "Cronologia de las comunicaciones del BCRA sobre pagos, billeteras y encajes.", "Una fila por norma", "Comunicaciones del BCRA"),
@@ -181,25 +181,25 @@ D = []
 def var(tab, nombre, que_mide, unidad, fuente):
     D.append(dict(tab=tab, variable=nombre, que_mide=que_mide, unidad=unidad, fuente=fuente))
 
-for tab in ["fondo_semana", "clase_semana"]:
+for tab in ["panel_fondo_semana", "panel_clase_semana"]:
     var(tab, "fecha_semana", "Viernes de cierre de la semana", "fecha", FUENTE_PLANILLA)
     var(tab, "codigo_cnv", "Numero del fondo en el registro de la CNV", "numero entero", FUENTE_PLANILLA)
     var(tab, "fondo", "Nombre del fondo", "texto", FUENTE_PLANILLA)
-    if tab == "clase_semana":
-        var(tab, "clase", "Letra de la clase de cuotapartes; (unica) si el fondo tiene una sola", "texto", FUENTE_PLANILLA)
+    if tab == "panel_clase_semana":
+        var(tab, "clase", "Letra de la clase de cuotapartes: parte del fondo con su propia comision y tipo de cliente. (unica) si el fondo tiene una sola", "texto", FUENTE_PLANILLA)
     var(tab, "sociedad_gerente", "Quien administra el fondo", "texto", FUENTE_PLANILLA)
-    if tab == "fondo_semana":
+    if tab == "panel_fondo_semana":
         var(tab, "sociedad_depositaria", "Banco que custodia los activos del fondo", "texto", FUENTE_PLANILLA)
     var(tab, "patrimonio_pesos", "Patrimonio neto al cierre de la semana", "pesos", FUENTE_PLANILLA)
-    if tab == "clase_semana":
+    if tab == "panel_clase_semana":
         var(tab, "cuotapartes_cantidad", "Cantidad de cuotapartes en circulacion al cierre. Si sube entro plata, si baja salio", "numero (cuotapartes)", FUENTE_PLANILLA)
         var(tab, "valor_cuotaparte_pesos", "Precio de una cuotaparte al cierre. Su variacion es el rendimiento neto", "pesos", FUENTE_PLANILLA)
         var(tab, "rendimiento_neto_semanal_pct", "Variacion del valor de cuotaparte contra la semana anterior", "%", "calculado")
     var(tab, "flujo_neto_pesos", "Plata que entro menos plata que salio en la semana: cambio en la cantidad de cuotapartes por el valor de cuotaparte del dia, sumado por dia", "pesos", "calculado")
     var(tab, "flujo_neto_pct_patrimonio", "Flujo neto sobre el patrimonio de la semana anterior", "%", "calculado")
     var(tab, "tna_bruta_pct", "Rendimiento anualizado antes de honorarios, promedio de los dias de la semana", "% anual", "calculado")
-    var(tab, "honorarios_pct_anual", "Honorarios de gerente y depositaria mas gastos" + (", ponderados por patrimonio de cada clase" if tab == "fondo_semana" else ""), "% anual", FUENTE_PLANILLA)
-    if tab == "fondo_semana":
+    var(tab, "honorarios_pct_anual", "Honorarios de gerente y depositaria mas gastos" + (", ponderados por patrimonio de cada clase" if tab == "panel_fondo_semana" else ""), "% anual", FUENTE_PLANILLA)
+    if tab == "panel_fondo_semana":
         var(tab, "dias_habiles_en_la_semana", "Cantidad de planillas en la semana", "numero entero", FUENTE_PLANILLA)
         for nombre, que in [("cartera_disponibilidades_pct", "Cuentas a la vista en bancos (cuenta remunerada)"), ("cartera_plazo_fijo_pct", "Plazos fijos"),
                             ("cartera_plazo_fijo_uva_pct", "Plazos fijos UVA"), ("cartera_caucion_pct", "Cauciones"), ("cartera_titulos_pct", "Titulos publicos y privados"),
@@ -295,9 +295,9 @@ def hoja(nombre, df, anchos=None, formatos=None):
 
 
 fmt_pesos = "#,##0"; fmt_fecha = "yyyy-mm-dd"
-hoja("fondo_semana", fondo_semana, anchos={"fondo": 34, "sociedad_gerente": 40, "sociedad_depositaria": 32, "billeteras": 30},
+hoja("panel_fondo_semana", fondo_semana, anchos={"fondo": 34, "sociedad_gerente": 40, "sociedad_depositaria": 32, "billeteras": 30},
      formatos={"patrimonio_pesos": fmt_pesos, "flujo_neto_pesos": fmt_pesos, "fecha_semana": fmt_fecha, "fecha_cartera": fmt_fecha})
-hoja("clase_semana", clase_semana, anchos={"fondo": 34, "sociedad_gerente": 40, "billeteras": 24},
+hoja("panel_clase_semana", clase_semana, anchos={"fondo": 34, "sociedad_gerente": 40, "billeteras": 24},
      formatos={"patrimonio_pesos": fmt_pesos, "flujo_neto_pesos": fmt_pesos, "cuotapartes_cantidad": "#,##0.00", "fecha_semana": fmt_fecha})
 hoja("vinculos", vinculos, anchos={"fondo": 30, "sociedad_gerente": 40, "notas": 80, "billetera_razon_social": 30},
      formatos={"fecha_inicio": fmt_fecha, "fecha_fin": fmt_fecha})
