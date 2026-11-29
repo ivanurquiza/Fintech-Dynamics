@@ -170,8 +170,8 @@ normas = pd.DataFrame({
 # diccionario
 # ---------------------------------------------------------------------------
 tabs = [
-    ("fondo_semana", "Una fila por fondo y semana (cierre viernes). 82 money markets en pesos, enero de 2020 a septiembre de 2026.", f"{FUENTE_PLANILLA} y {FUENTE_CARTERA}"),
-    ("clase_semana", "Una fila por clase de cuotapartes, fondo y semana. Una clase es el mismo fondo con distinta comision y distinto tipo de cliente.", FUENTE_PLANILLA),
+    ("fondo_semana", "Una fila por fondo y semana (cierre viernes), agregada desde la planilla diaria. 82 money markets en pesos, enero de 2020 a septiembre de 2026.", f"{FUENTE_PLANILLA} y {FUENTE_CARTERA}"),
+    ("clase_semana", "Una fila por clase de cuotapartes, fondo y semana, agregada desde la planilla diaria. Una clase es el mismo fondo con distinta comision y distinto tipo de cliente.", FUENTE_PLANILLA),
     ("vinculos", "Una fila por relacion entre una billetera y un fondo (y clase, si se conoce), con fecha de inicio y de fin.", f"{FUENTE_AIF} y {FUENTE_TYC}"),
     ("evidencias", "Una fila por documento que sostiene un vinculo, con la cita textual y la URL.", f"{FUENTE_AIF} y {FUENTE_TYC}"),
     ("normas", "Cronologia de las comunicaciones del BCRA sobre pagos, billeteras y encajes.", "Comunicaciones del BCRA"),
@@ -254,9 +254,17 @@ relleno = PatternFill("solid", fgColor="EDEDED")
 ws["A1"] = "Fondos money market y billeteras en Argentina, 2020 a 2026"; ws["A1"].font = titulo
 ws["A2"] = "Datos publicos: planilla diaria y cartera semanal de la CNV, documentos presentados en la CNV, terminos y condiciones historicos de las billeteras y comunicaciones del BCRA."
 ws["A2"].font = normal
-ws["A4"] = "Tabs"; ws["A4"].font = titulo
+ws["A4"] = "Frecuencia"; ws["A4"].font = titulo
+ws["A5"] = ("La planilla de la CNV es diaria: una fila por clase de cuotapartes y dia habil. En este Excel esta agregada por semana, con cierre el viernes. "
+            "Patrimonio, cantidad de cuotapartes y valor de cuotaparte son los del ultimo dia de la semana. El flujo neto en pesos es la suma de los flujos diarios "
+            "(cambio en la cantidad de cuotapartes de un dia al siguiente, por el valor de cuotaparte de ese dia). El flujo en porcentaje es ese flujo sobre el patrimonio "
+            "del cierre de la semana anterior. El rendimiento neto semanal es el valor de cuotaparte del viernes contra el del viernes anterior. TNA bruta y honorarios son "
+            "el promedio simple de los dias de la semana. La tab fondo_semana suma las clases de cada fondo. La cartera (disponibilidades, plazo fijo, caucion, titulos) "
+            "es la que publica la CNV cada semana y no se agrega. La base diaria esta disponible aparte.")
+ws["A5"].font = normal; ws["A5"].alignment = Alignment(wrap_text=True, vertical="top"); ws.merge_cells("A5:E5"); ws.row_dimensions[5].height = 120
+ws["A7"] = "Tabs"; ws["A7"].font = titulo
 ws.append(["tab", "que contiene", "fuente"])
-for c_ in ws[5]: c_.font = negrita; c_.fill = relleno
+for c_ in ws[8]: c_.font = negrita; c_.fill = relleno
 for t_, q_, s_ in tabs:
     ws.append([t_, q_, s_])
 fila = ws.max_row + 2
@@ -265,7 +273,7 @@ ws.append(["tab", "variable", "que mide", "unidad", "fuente"])
 for c_ in ws[fila + 1]: c_.font = negrita; c_.fill = relleno
 for r in dic_vars.itertuples(index=False):
     ws.append(list(r))
-for row in ws.iter_rows(min_row=6):
+for row in ws.iter_rows(min_row=9):
     for c_ in row:
         if c_.font != titulo and not c_.font.bold:
             c_.font = normal
