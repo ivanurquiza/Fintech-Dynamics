@@ -169,14 +169,13 @@ normas = pd.DataFrame({
 # ---------------------------------------------------------------------------
 # diccionario
 # ---------------------------------------------------------------------------
-AGREG = ("La planilla de la CNV es diaria. Aca esta agregada por semana, cierre viernes: patrimonio, cuotapartes y valor de cuotaparte del ultimo dia, "
-         "flujo sumado, TNA y honorarios promediados. La base diaria esta disponible aparte.")
+AGREG = "Semanal. El dato viene diario y se agrega a la semana (cierre viernes): patrimonio y cuotapartes del viernes, flujo sumado, TNA y honorarios promediados."
 tabs = [
-    ("fondo_semana", "Una fila por fondo y semana. 82 money markets en pesos, enero de 2020 a septiembre de 2026. La cartera es la que publica la CNV cada semana.", AGREG, f"{FUENTE_PLANILLA} y {FUENTE_CARTERA}"),
+    ("fondo_semana", "Una fila por fondo y semana. 82 money markets en pesos, enero de 2020 a septiembre de 2026. La cartera ya viene semanal de la CNV.", AGREG, f"{FUENTE_PLANILLA} y {FUENTE_CARTERA}"),
     ("clase_semana", "Una fila por clase de cuotapartes, fondo y semana. Una clase es el mismo fondo con distinta comision y distinto tipo de cliente.", AGREG, FUENTE_PLANILLA),
-    ("vinculos", "Una fila por relacion entre una billetera y un fondo (y clase, si se conoce), con fecha de inicio y de fin.", "Sin frecuencia: una fila por vinculo", f"{FUENTE_AIF} y {FUENTE_TYC}"),
-    ("evidencias", "Una fila por documento que sostiene un vinculo, con la cita textual y la URL.", "Sin frecuencia: una fila por documento", f"{FUENTE_AIF} y {FUENTE_TYC}"),
-    ("normas", "Cronologia de las comunicaciones del BCRA sobre pagos, billeteras y encajes.", "Sin frecuencia: una fila por norma", "Comunicaciones del BCRA"),
+    ("vinculos", "Una fila por relacion entre una billetera y un fondo (y clase, si se conoce), con fecha de inicio y de fin.", "Una fila por vinculo", f"{FUENTE_AIF} y {FUENTE_TYC}"),
+    ("evidencias", "Una fila por documento que sostiene un vinculo, con la cita textual y la URL.", "Una fila por documento", f"{FUENTE_AIF} y {FUENTE_TYC}"),
+    ("normas", "Cronologia de las comunicaciones del BCRA sobre pagos, billeteras y encajes.", "Una fila por norma", "Comunicaciones del BCRA"),
 ]
 D = []
 def var(tab, nombre, que_mide, unidad, fuente):
